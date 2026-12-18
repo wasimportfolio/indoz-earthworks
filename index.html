@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INDOZ EARTHWORKS | Earthmoving & Excavation Services in NSW</title>
-<meta name="description" content="INDOZ EARTHWORKS provides reliable earthmoving, excavation, driveway, turf and landscaping services in South Windsor and surrounding areas. Get in touch for a quote.">
+<title>INDOZ GROUP | Civil, Excavation & Demolition Services</title>
+<meta name="description" content="INDOZ GROUP provides civil, excavation and demolition services including structure demolition, earthworks, concrete structures, bridge slabs, PCC and stormwater &amp; drainage. Quality work, on time, competitive rates. Get in touch for a quote.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -409,6 +409,25 @@
   .mobile-cta-bar a.call{background:var(--bg-2);color:var(--white);border:1px solid var(--line);}
   .mobile-cta-bar a.quote{background:var(--accent);color:#191305;}
 
+  /* ---------- Desktop floating phone + WhatsApp buttons ---------- */
+  .desktop-float-contact{display:none;}
+  @media (min-width:961px){
+    .desktop-float-contact{
+      display:flex;flex-direction:column;gap:13px;position:fixed;right:25px;bottom:26px;
+      z-index:9999;
+    }
+    .desktop-float-contact a{
+      width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      color:#fff;box-shadow:0 7px 22px rgba(0,0,0,.24);
+      transition:transform .2s ease,box-shadow .2s ease;
+    }
+    .desktop-float-contact a:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 10px 26px rgba(0,0,0,.3);}
+    .desktop-float-contact a.phone{background:#f59e0b;}
+    .desktop-float-contact a.whatsapp{background:#25D366;}
+    .desktop-float-contact svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+    .desktop-float-contact .wa-icon{fill:currentColor;stroke:none;width:31px;height:31px;}
+  }
+
   /* ---------- Stats strip ---------- */
   .stats-strip{
     background:var(--bg-1);
@@ -548,17 +567,12 @@
   .gallery-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem);color:var(--ink);}
   .gallery-note{color:var(--ink-muted);font-size:13.5px;margin-top:14px;max-width:560px;}
   .gallery-grid{
-    display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:240px;gap:16px;
   }
   .gallery-item{
     position:relative;overflow:hidden;border-radius:12px;cursor:pointer;
+    grid-column:auto !important;grid-row:auto !important;min-width:0;
   }
-  .gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
-  .gallery-item:nth-child(2){grid-column:span 2;grid-row:span 1;}
-  .gallery-item:nth-child(3){grid-column:span 1;grid-row:span 1;}
-  .gallery-item:nth-child(4){grid-column:span 1;grid-row:span 1;}
-  .gallery-item:nth-child(5){grid-column:span 2;grid-row:span 1;}
-  .gallery-item:nth-child(6){grid-column:span 2;grid-row:span 2;}
   .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
   .gallery-item:hover img{transform:scale(1.09);}
   .gallery-overlay{
@@ -778,10 +792,8 @@
     .stat-item:nth-child(3){border-left:none;}
     .reviews-grid{grid-template-columns:1fr;}
     .form-row{grid-template-columns:1fr;}
-    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px;}
-    .gallery-item:nth-child(1),.gallery-item:nth-child(6){grid-column:span 2;grid-row:span 2;}
-    .gallery-item:nth-child(2),.gallery-item:nth-child(5){grid-column:span 2;grid-row:span 1;}
-    .gallery-item:nth-child(3),.gallery-item:nth-child(4){grid-column:span 1;}
+    .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px;gap:12px;}
+    .gallery-item:nth-child(n){grid-column:auto !important;grid-row:auto !important;}
     .mobile-cta-bar{display:flex;}
     body{padding-bottom:70px;}
   }
@@ -829,7 +841,7 @@
 }
 
   /* =========================================================
-     INDOZ EARTHWORKS — WHITE / LIGHT THEME OVERRIDE
+     INDOZ — WHITE / LIGHT THEME OVERRIDE
      Hero, Featured and Strong CTA keep their image/dark overlays.
      All main content sections + navigation use a clean white theme.
      ========================================================= */
@@ -1247,6 +1259,141 @@
   @media (max-width:640px){
     .footer-brand-logo{width:185px;}
   }
+
+/* ===== Polish & responsive upgrade ===== */
+h1{font-size:clamp(2.3rem,6.2vw,4.6rem);}
+h2{font-size:clamp(1.8rem,4vw,3rem);}
+.container{padding-left:clamp(16px,4vw,32px);padding-right:clamp(16px,4vw,32px);}
+.hero-content .lead{font-size:clamp(1rem,1.6vw,1.2rem);}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:14px;}
+.service-card,.why-item,.review-card,.gallery-item{transition:transform .35s ease,box-shadow .35s ease;}
+.service-card:hover,.review-card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(0,0,0,.45);}
+.service-media img,.gallery-item img{transition:transform .6s ease;}
+.service-card:hover .service-media img,.gallery-item:hover img{transform:scale(1.06);}
+.service-media,.gallery-item{overflow:hidden;}
+.form-group input,.form-group select,.form-group textarea{font-size:16px;min-height:48px;}
+.btn,.nav-links a,.hamburger{min-height:44px;}
+iframe{width:100%;max-width:100%;border:0;}
+@media (max-width:960px){
+    .nav-phone{display:none;}
+  .hero-bg img{object-position:60% center;}
+}
+@media (max-width:640px){
+  .hero-buttons .btn{width:100%;}
+  .section-head{flex-direction:column;align-items:flex-start;gap:12px;}
+  .location-map-card iframe{min-height:320px;}
+  .footer-bottom{flex-direction:column;gap:10px;text-align:center;}
+  .mobile-cta-bar{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));}
+  body{padding-bottom:70px;}
+}
+@media (max-width:380px){
+  .btn{padding:14px 18px;font-size:12px;}
+  .brand-logo{height:56px;}
+  .logo{width:160px;height:56px;}
+}
+
+/* ===== Mobile responsive v2 ===== */
+.hero-bg,.about-img,.service-media,.gallery-item,.featured-bg,.cta-bg{background:#1c1c1c;}
+.hero-bg img,.featured-bg img,.cta-bg img{width:100%;height:100%;object-fit:cover;}
+.service-media img,.gallery-item img,.about-img img{width:100%;height:100%;object-fit:cover;}
+@media (max-width:960px){
+  .navbar{padding:10px 0;}
+  .logo{width:150px;height:54px;}
+  .brand-logo{height:54px;}
+  .nav-cta .nav-quote-btn{display:none;}
+  .hero{min-height:auto;padding:110px 0 70px;}
+  .hero-content{max-width:100%;}
+  .scroll-cue{display:none;}
+  .about-img img{aspect-ratio:4/3;}
+  .section-head,.gallery-head,.process-head,.why-head,.reviews-head{text-align:left;}
+  .reviews-head{flex-direction:column;align-items:flex-start;gap:20px;}
+  .location-map-card iframe{height:380px;}
+  .location-map-overlay{position:static;width:100%;max-width:none;margin-top:14px;border-radius:12px;}
+}
+@media (max-width:640px){
+  section{scroll-margin-top:70px;}
+  .services-grid{gap:18px;}
+  .service-media{aspect-ratio:16/10;}
+  .service-media img{height:100%;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:120px;gap:10px;}
+  .gallery-item:nth-child(n){grid-column:auto;grid-row:auto;}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:18px;}
+  .cta-buttons{flex-direction:column;width:100%;}
+  .cta-buttons .btn{width:100%;}
+  .form-row{grid-template-columns:1fr;gap:14px;}
+  .form-card{padding:22px 18px;}
+  .contact-card{padding:18px;}
+  .area-tags{gap:8px;}
+  .area-map{display:none;}
+  .mobile-menu a{font-size:1.4rem;}
+  .area-tag{font-size:12px;padding:8px 12px;}
+}
+
+  /* ---------- Hero engineer contacts ---------- */
+  .hero-people{
+    display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 28px;
+  }
+  .hero-person{
+    display:flex;align-items:center;gap:11px;
+    padding:11px 15px;border:1px solid rgba(255,255,255,.22);
+    border-radius:10px;background:rgba(10,18,30,.58);
+    backdrop-filter:blur(8px);min-width:210px;
+  }
+  .hero-person-icon{
+    width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+    border-radius:50%;background:var(--accent);color:#17140f;flex-shrink:0;
+  }
+  .hero-person-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2}
+  .hero-person strong{display:block;font:700 14px var(--font-d);color:#fff}
+  .hero-person small{display:block;color:rgba(255,255,255,.78);font-size:11px;letter-spacing:.02em}
+  .hero-person a{display:block;color:#fff;font-size:12px;font-weight:700}
+  /* ---------- Refined contact layout ---------- */
+  .contact{background:#f7f8fa !important;padding:105px 0}
+  .contact-grid{grid-template-columns:.92fr 1.08fr;gap:54px;align-items:start}
+  .contact-intro{max-width:560px}
+  .contact-intro > p{color:#626b78;font-size:15px;line-height:1.8;margin:0 0 26px}
+  .contact-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}
+  .contact-fact{
+    background:#fff;border:1px solid #e8ebef;border-radius:12px;padding:17px 18px;
+  }
+  .contact-fact-label{font:700 10px var(--font-d);letter-spacing:.13em;text-transform:uppercase;color:#7b8491;margin-bottom:7px}
+  .contact-fact-value{font:700 13px var(--font-d);line-height:1.55;color:#202938}
+  .contact-people{display:grid;grid-template-columns:1fr;gap:13px;margin-top:22px}
+  .contact-person-card{
+    display:flex;align-items:center;gap:15px;background:#fff;border:1px solid #e6e9ee;
+    border-radius:14px;padding:18px 19px;box-shadow:0 7px 22px rgba(24,39,58,.045)
+  }
+  .contact-person-avatar{
+    width:48px;height:48px;border-radius:12px;background:#fff2d9;color:#bd7900;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0
+  }
+  .contact-person-avatar svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8}
+  .contact-person-details{flex:1;min-width:0}
+  .contact-person-details strong{display:block;font:700 15px var(--font-d);color:#182333}
+  .contact-person-details small{display:block;color:#727b88;font-size:12px;margin:2px 0 7px}
+  .contact-person-number{font-weight:700;font-size:14px;color:#182333}
+  .contact-person-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .contact-person-actions a{
+    display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:8px;
+    font:700 11px var(--font-d);background:#fff4df;color:#8c5a00
+  }
+  .contact-person-actions a.wa{background:#e8f9ef;color:#168447}
+  .contact-person-actions svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+  .contact-form-heading{margin-bottom:24px}
+  .contact-form-heading h3{font:800 22px var(--font-d);color:#192333;margin-bottom:8px}
+  .contact-form-heading p{font-size:14px;color:#707987}
+  .form-card{border:1px solid #e6e9ee;box-shadow:0 16px 42px rgba(24,39,58,.07)}
+  @media(max-width:960px){
+    .contact-grid{grid-template-columns:1fr;gap:34px}
+    .hero-people{gap:9px}
+  }
+  @media(max-width:640px){
+    .contact{padding:76px 0}
+    .contact-facts{grid-template-columns:1fr}
+    .contact-person-card{align-items:flex-start;padding:15px}
+    .hero-person{width:100%;max-width:320px}
+  }
+
 </style>
 </head>
 <body>
@@ -1254,8 +1401,8 @@
 <!-- ============ NAVBAR ============ -->
 <nav class="navbar" id="navbar">
   <div class="container nav-inner">
-    <a href="#home" class="logo" aria-label="INDOZ EARTHWORKS Home">
-      <img src="assets/images/logo.png" alt="INDOZ EARTHWORKS" class="brand-logo">
+    <a href="#home" class="logo" aria-label="INDOZ Home">
+      <img src="assets/images/logo1.png" alt="INDOZ GROUP – Civil, Excavation, Demolition" class="brand-logo">
     </a>
     <ul class="nav-links">
       <li><a href="#home">Home</a></li>
@@ -1267,9 +1414,9 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-cta">
-      <a href="tel:+61491753347" class="nav-phone">
+      <a href="tel:+919815936057" class="nav-phone">
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 15C17.8 15.4 19.2 15.6 20.6 15.6C21.1 15.6 21.5 16 21.5 16.5V20.5C21.5 21 21.1 21.4 20.6 21.4C10.9 21.4 3 13.5 3 3.8C3 3.3 3.4 2.9 3.9 2.9H7.9C8.4 2.9 8.8 3.3 8.8 3.8C8.8 5.2 9 6.6 9.4 7.9C9.5 8.3 9.4 8.7 9.2 9L6.6 10.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        +61 491 753 347
+        +91 98159 36057
       </a>
       <a href="#contact" class="btn btn-primary btn-sm nav-quote-btn">Get a Free Quote</a>
       <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
@@ -1298,18 +1445,28 @@
 <!-- ============ HERO ============ -->
 <section class="hero" id="home">
   <div class="hero-bg">
-    <img src="https://images.unsplash.com/photo-1628645419184-26a1f2757340?w=2200&q=80&auto=format&fit=crop" alt="Excavator providing earthmoving services on a construction site in South Windsor NSW">
+    <img src="assets/images/hero-bg.jpg" alt="Excavator on a civil and demolition site">
   </div>
   <div class="container hero-inner">
     <div class="hero-content">
-      <div class="hero-label">Earthmoving &bull; Excavation &bull; Landscaping</div>
-      <h1>Powering projects.<br>Building <em>better ground.</em></h1>
-      <p class="lead">From excavation and earthmoving to driveways, turf and landscaping, INDOZ EARTHWORKS provides reliable and cost-effective solutions for residential and commercial projects across the local area.</p>
+      <div class="hero-label">INDOZ GROUP &nbsp;|&nbsp; Civil &bull; Excavation &bull; Demolition</div>
+      <h1>Building a<br><em>Stronger Tomorrow.</em></h1>
+      <p class="lead">From structure demolition and earthworks to concrete structures, bridge slabs, PCC and stormwater &amp; drainage, INDOZ GROUP delivers quality work, on time, at competitive rates.</p>
+      <div class="hero-people" aria-label="Contact our civil engineers">
+        <div class="hero-person">
+          <span class="hero-person-icon"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+          <span><strong>Varinder</strong><small>Civil Engineer</small><a href="tel:+919815936057">+91 98159 36057</a></span>
+        </div>
+        <div class="hero-person">
+          <span class="hero-person-icon"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+          <span><strong>Gurpiar</strong><small>Civil Engineer</small><a href="tel:+61491753347">+61 491 753 347</a></span>
+        </div>
+      </div>
       <div class="hero-buttons">
         <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
-        <a href="tel:+61491753347" class="btn btn-outline">
+        <a href="tel:+919815936057" class="btn btn-outline">
           <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 15C17.8 15.4 19.2 15.6 20.6 15.6C21.1 15.6 21.5 16 21.5 16.5V20.5C21.5 21 21.1 21.4 20.6 21.4C10.9 21.4 3 13.5 3 3.8C3 3.3 3.4 2.9 3.9 2.9H7.9C8.4 2.9 8.8 3.3 8.8 3.8C8.8 5.2 9 6.6 9.4 7.9C9.5 8.3 9.4 8.7 9.2 9L6.6 10.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Call +61 491 753 347
+          Call +91 98159 36057
         </a>
       </div>
       <div class="hero-trust">
@@ -1329,13 +1486,23 @@
 
 <!-- ============ MOBILE FLOATING CTA ============ -->
 <div class="mobile-cta-bar">
-  <a href="tel:+61491753347" class="call">
+  <a href="tel:+919815936057" class="call">
     <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 15C17.8 15.4 19.2 15.6 20.6 15.6C21.1 15.6 21.5 16 21.5 16.5V20.5C21.5 21 21.1 21.4 20.6 21.4C10.9 21.4 3 13.5 3 3.8C3 3.3 3.4 2.9 3.9 2.9H7.9C8.4 2.9 8.8 3.3 8.8 3.8C8.8 5.2 9 6.6 9.4 7.9C9.5 8.3 9.4 8.7 9.2 9L6.6 10.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     Call Now
   </a>
   <a href="#contact" class="quote">
     <svg viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     Get a Quote
+  </a>
+</div>
+
+<!-- ============ DESKTOP FLOATING CONTACT BUTTONS ============ -->
+<div class="desktop-float-contact" aria-label="Quick contact">
+  <a class="phone" href="tel:+919815936057" aria-label="Call INDOZ at +91 98159 36057" title="Call +91 98159 36057">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.62a2 2 0 0 1-.45 2.11L8 9.74a16 16 0 0 0 6 6l1.29-1.29a2 2 0 0 1 2.11-.45c.84.3 1.72.51 2.62.63A2 2 0 0 1 22 16.92Z"/></svg>
+  </a>
+  <a class="whatsapp" href="https://wa.me/919815936057" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp INDOZ at +91 98159 36057" title="WhatsApp +91 98159 36057">
+    <svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3C8.85 3 3.02 8.78 3.02 15.9c0 2.28.61 4.5 1.77 6.45L3 29l6.83-1.78a13.1 13.1 0 0 0 6.18 1.56h.01C23.18 28.78 29 23 29 15.88 29 12.43 27.65 9.2 25.2 6.77A12.98 12.98 0 0 0 16.02 3Zm0 23.55c-1.92 0-3.8-.51-5.43-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.68 10.68 0 0 1-1.64-5.66c0-5.88 4.81-10.66 10.72-10.66 2.86 0 5.55 1.11 7.57 3.12a10.58 10.58 0 0 1 3.13 7.53c0 5.88-4.81 10.66-10.72 10.66Zm5.88-7.98c-.32-.16-1.9-.93-2.2-1.03-.3-.11-.51-.16-.73.16-.21.32-.84 1.03-1.03 1.24-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.59-.96-.85-1.61-1.9-1.8-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.67s1.16 3.1 1.32 3.31c.16.21 2.28 3.47 5.52 4.86.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37Z"/></svg>
   </a>
 </div>
 
@@ -1357,7 +1524,7 @@
       </div>
       <div class="stat-item stagger-child">
         <div class="stat-num">Local</div>
-        <div class="stat-label">NSW Service</div>
+        <div class="stat-label">Punjab Service</div>
       </div>
     </div>
   </div>
@@ -1367,7 +1534,7 @@
 <section class="about" id="about">
   <div class="container about-grid">
     <div class="about-img reveal">
-      <img src="https://images.unsplash.com/photo-1649807479468-40011b31ee09?w=1200&q=80&auto=format&fit=crop" alt="Excavator working on an earthmoving project site">
+      <img src="assets/images/about-main.jpg" alt="Excavator working on a civil project site">
       <div class="about-tag">
         <svg viewBox="0 0 24 24" fill="none"><path d="M3 20L9 8L13 15L16 10L21 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         On-site &amp; ready to work
@@ -1375,13 +1542,13 @@
     </div>
     <div class="reveal">
       <div class="eyebrow">About Indoz</div>
-      <h2>Reliable earthmoving. <span class="hl">Professional results.</span></h2>
-      <p>INDOZ EARTHWORKS provides dependable earthmoving and property improvement solutions for customers looking for quality workmanship, practical solutions and reliable service.</p>
-      <p>Whether you need excavation, earthmoving, driveway preparation, turf installation or landscaping work, our goal is to get the job done efficiently and professionally.</p>
+      <h2>Civil. Excavation. <span class="hl">Demolition.</span></h2>
+      <p>INDOZ is a civil, excavation and demolition contractor delivering quality work, on time and at competitive rates, with proven expertise in labour intensive jobs.</p>
+      <p>Whether you need structure demolition, earthworks, concrete structures, bridge slabs or PCC, or stormwater &amp; drainage, our goal is to get the job done efficiently and professionally.</p>
       <div class="about-features">
-        <div class="about-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Reliable Service</div>
-        <div class="about-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Cost-Effective Solutions</div>
-        <div class="about-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Professional Workmanship</div>
+        <div class="about-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quality Work</div>
+        <div class="about-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>On Time</div>
+        <div class="about-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Competitive Rates</div>
       </div>
       <a href="#services" class="btn btn-outline">Learn More</a>
     </div>
@@ -1394,80 +1561,80 @@
     <div class="section-head reveal">
       <div>
         <div class="eyebrow">What We Do</div>
-        <h2>Our earthmoving &amp; property services</h2>
+        <h2>Our civil, excavation &amp; demolition services</h2>
       </div>
-      <p>Practical solutions for residential, commercial and property projects.</p>
+      <p>Practical solutions for civil, commercial and infrastructure projects.</p>
     </div>
 
     <div class="services-grid reveal-stagger reveal">
       <div class="service-card stagger-child">
         <div class="service-media">
-          <img src="https://images.unsplash.com/photo-1652303713917-2666b8bee507?w=800&q=80&auto=format&fit=crop&crop=entropy" alt="Bulldozer carrying out earthmoving work">
+          <img src="assets/images/service-earthworks.jpg" alt="Earthworks and site grading">
           <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 20L9 8L13 15L16 10L21 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
         <div class="service-body">
-          <h3>Earthmoving</h3>
-          <p>Professional earthmoving solutions for site preparation, property improvements and general earthworks.</p>
+          <h3>Earthworks</h3>
+          <p>Professional earthworks including site preparation, cut and fill, levelling and grading for civil projects.</p>
           <a href="#contact" class="service-link">Explore Service <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
 
       <div class="service-card stagger-child">
         <div class="service-media">
-          <img src="https://images.unsplash.com/photo-1580901369227-308f6f40bdeb?w=800&q=80&auto=format&fit=crop&crop=entropy" alt="Excavator carrying out excavation for a property project">
+          <img src="assets/images/service-excavation.jpg" alt="Excavator carrying out excavation for a property project">
           <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20H20M6 20V13L9 10L12 13L15 8L18 13V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
         <div class="service-body">
           <h3>Excavation</h3>
-          <p>Reliable excavation for site preparation, foundations, trenches and property projects.</p>
+          <p>Reliable excavation for site preparation, foundations, trenches and civil projects.</p>
           <a href="#contact" class="service-link">Explore Service <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
 
       <div class="service-card stagger-child">
         <div class="service-media">
-          <img src="https://images.unsplash.com/photo-1734079692160-fcbe4be6ab96?w=800&q=80&auto=format&fit=crop&crop=entropy" alt="Ground preparation for a driveway in South Windsor NSW">
+          <img src="assets/images/service-demolition.jpg" alt="Structure demolition with heavy machinery">
           <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20L9 4H15L20 20M6.5 14H17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
         <div class="service-body">
-          <h3>Driveway Preparation</h3>
-          <p>Prepare and transform your driveway area with professional ground preparation and earthmoving.</p>
+          <h3>Structure Demolition</h3>
+          <p>Safe and efficient demolition of structures, with site clearing and debris removal.</p>
           <a href="#contact" class="service-link">Explore Service <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
 
       <div class="service-card stagger-child">
         <div class="service-media">
-          <img src="https://images.unsplash.com/photo-1734079692079-aae7e24a7035?w=800&q=80&auto=format&fit=crop&crop=entropy" alt="Fresh turf being laid on prepared ground">
+          <img src="assets/images/service-concrete.jpg" alt="Concrete structures and bridge slab works">
           <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 5 15.5 5 10.5C5 6.9 7.7 4 11 4C11 4 12 6 12 8C12 6 13 4 13 4C16.3 4 19 6.9 19 10.5C19 15.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </div>
         <div class="service-body">
-          <h3>Turf Installation</h3>
-          <p>Prepare your property and create a clean foundation for a new lawn and turf installation.</p>
+          <h3>Concrete Structures, Bridge Slabs &amp; PCC</h3>
+          <p>Concrete structures, bridge slabs and PCC works built to last and delivered to specification.</p>
           <a href="#contact" class="service-link">Explore Service <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
 
       <div class="service-card stagger-child">
         <div class="service-media">
-          <img src="https://images.unsplash.com/photo-1738193830098-2d92352a1856?w=800&q=80&auto=format&fit=crop&crop=entropy" alt="Completed landscaping around a residential property">
+          <img src="assets/images/service-drainage.jpg" alt="Stormwater and drainage trench works">
           <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3C13 6 15 7.5 18 8C15 8.5 13 10 12 13C11 10 9 8.5 6 8C9 7.5 11 6 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 21C5 18 7 16 9 16M19 21C19 18 17 16 15 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
         </div>
         <div class="service-body">
-          <h3>Landscaping</h3>
-          <p>Earthworks and landscaping solutions designed to improve outdoor spaces and property presentation.</p>
+          <h3>Stormwater &amp; Drainage</h3>
+          <p>Stormwater and drainage installation, trenching and pipework for sites and infrastructure.</p>
           <a href="#contact" class="service-link">Explore Service <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
 
       <div class="service-card stagger-child">
         <div class="service-media">
-          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80&auto=format&fit=crop&crop=entropy" alt="Minor civil and property works earthmoving">
+          <img src="assets/images/service-labour.jpg" alt="Labour intensive civil works">
           <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" stroke="currentColor" stroke-width="1.8"/><path d="M9 20V15H15V20M2 10L12 4L22 10" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
         </div>
         <div class="service-body">
-          <h3>Minor Civil / Property Works</h3>
-          <p>Additional property earthworks and minor civil solutions tailored to your project requirements.</p>
+          <h3>Expertise in Labour Intensive Jobs</h3>
+          <p>Experienced crews for labour intensive civil jobs, tailored to your project requirements.</p>
           <a href="#contact" class="service-link">Explore Service <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
@@ -1478,13 +1645,13 @@
 <!-- ============ FEATURED FULL WIDTH ============ -->
 <section class="featured">
   <div class="featured-bg">
-    <img src="https://images.unsplash.com/photo-1523848309072-c199db53f137?w=2200&q=80&auto=format&fit=crop" alt="Excavators working on a large earthmoving site">
+    <img src="assets/images/featured-bg.jpg" alt="Excavators working on a large civil site">
   </div>
   <div class="container">
     <div class="featured-inner reveal">
       <div class="eyebrow">Every Project, Handled Right</div>
       <h2><span class="line">Your project.</span><span class="line">Our machinery.</span><span class="line acc">Professional results.</span></h2>
-      <p>From site preparation and excavation to landscaping and driveway work, we provide practical earthmoving solutions tailored to your project.</p>
+      <p>From demolition and earthworks to concrete structures and drainage, we provide practical civil solutions tailored to your project.</p>
       <a href="#contact" class="btn btn-primary">Request a Quote
         <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
@@ -1503,32 +1670,32 @@
       <div class="why-item stagger-child">
         <div class="why-num">01</div>
         <div class="why-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Reliable Service</h3>
-        <p>Clear communication and dependable service from start to finish.</p>
+        <h3>On Time</h3>
+        <p>Projects delivered on schedule, with clear communication from start to finish.</p>
       </div>
       <div class="why-item stagger-child">
         <div class="why-num">02</div>
         <div class="why-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-        <h3>Quality Workmanship</h3>
+        <h3>Quality Work</h3>
         <p>Professional attention to detail across every project.</p>
       </div>
       <div class="why-item stagger-child">
         <div class="why-num">03</div>
         <div class="why-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2V22M17 6H9.5C7.6 6 6 7.6 6 9.5S7.6 13 9.5 13H14.5C16.4 13 18 14.6 18 16.5S16.4 20 14.5 20H6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-        <h3>Cost-Effective Solutions</h3>
-        <p>Practical solutions designed around your project requirements.</p>
+        <h3>Competitive Rates</h3>
+        <p>Cost-effective pricing designed around your project requirements.</p>
       </div>
       <div class="why-item stagger-child">
         <div class="why-num">04</div>
         <div class="why-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg></div>
         <h3>Multi-Service Capability</h3>
-        <p>Earthmoving, excavation, driveways, turf and landscaping in one place.</p>
+        <p>Demolition, earthworks, concrete structures and drainage in one place.</p>
       </div>
       <div class="why-item stagger-child">
         <div class="why-num">05</div>
         <div class="why-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 14.6 4 9.2C4 5.2 7.1 2 11 2C11.4 2 11.7 2 12 2.1C12.3 2 12.6 2 13 2C16.9 2 20 5.2 20 9.2C20 14.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg></div>
         <h3>Local Service</h3>
-        <p>Serving customers across South Windsor and surrounding areas.</p>
+        <p>Serving customers across Patiala and surrounding areas.</p>
       </div>
       <div class="why-item stagger-child">
         <div class="why-num">06</div>
@@ -1546,31 +1713,31 @@
     <div class="gallery-head reveal">
       <div class="eyebrow">Our Work</div>
       <h2>Projects that speak for themselves.</h2>
-      <p class="gallery-note">Representative earthmoving and landscaping imagery — real INDOZ completed-project photos can be added here as they become available.</p>
+      <p class="gallery-note">Representative civil and excavation imagery — real INDOZ completed-project photos can be added here as they become available.</p>
     </div>
     <div class="gallery-grid reveal-stagger reveal">
       <div class="gallery-item stagger-child">
-        <img src="https://images.unsplash.com/photo-1630288214173-a119cf823388?w=1000&q=80&auto=format&fit=crop" alt="Excavator working on site">
+        <img src="assets/images/gallery-1.jpg" alt="Excavator working on site">
         <div class="gallery-overlay"><span>View Project <svg viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
       </div>
       <div class="gallery-item stagger-child">
-        <img src="https://images.unsplash.com/photo-1649807533255-bbc9c9fb7d77?w=1000&q=80&auto=format&fit=crop" alt="Excavation project underway">
+        <img src="assets/images/gallery-2.jpg" alt="Excavation project underway">
         <div class="gallery-overlay"><span>View Project <svg viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
       </div>
       <div class="gallery-item stagger-child">
-        <img src="https://images.unsplash.com/photo-1583024011792-b165975b52f5?w=700&q=80&auto=format&fit=crop" alt="Site preparation with heavy machinery">
+        <img src="assets/images/gallery-3.jpg" alt="Site preparation with heavy machinery">
         <div class="gallery-overlay"><span>View Project <svg viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
       </div>
       <div class="gallery-item stagger-child">
-        <img src="https://images.unsplash.com/photo-1605117882932-f9e32b03fea9?w=700&q=80&auto=format&fit=crop" alt="Driveway ground preparation">
+        <img src="assets/images/gallery-4.jpg" alt="Earthworks in progress">
         <div class="gallery-overlay"><span>View Project <svg viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
       </div>
       <div class="gallery-item stagger-child">
-        <img src="https://images.unsplash.com/photo-1734303023491-db8037a21f09?w=1000&q=80&auto=format&fit=crop" alt="Turf and landscaping preparation">
+        <img src="assets/images/gallery-5.jpg" alt="Excavation and drainage works">
         <div class="gallery-overlay"><span>View Project <svg viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
       </div>
       <div class="gallery-item stagger-child">
-        <img src="https://images.unsplash.com/photo-1610477865545-37711c53144d?w=1000&q=80&auto=format&fit=crop" alt="Completed outdoor earthworks project">
+        <img src="assets/images/gallery-6.jpg" alt="Completed civil earthworks project">
         <div class="gallery-overlay"><span>View Project <svg viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
       </div>
     </div>
@@ -1598,7 +1765,7 @@
       <div class="process-step stagger-child">
         <div class="process-dot">03</div>
         <h3>We Get to Work</h3>
-        <p>Our team carries out the required earthmoving or property work.</p>
+        <p>Our team carries out the required civil, excavation or demolition work.</p>
       </div>
       <div class="process-step stagger-child">
         <div class="process-dot">04</div>
@@ -1676,15 +1843,15 @@
   <div class="container area-grid">
     <div class="reveal">
       <div class="eyebrow">Where We Work</div>
-      <h2>Serving South Windsor &amp; surrounding areas</h2>
-      <p>INDOZ EARTHWORKS provides earthmoving, excavation, landscaping and property services for customers in South Windsor and surrounding areas.</p>
+      <h2>Serving Patiala &amp; surrounding areas</h2>
+      <p>INDOZ provides civil, excavation and demolition services for customers in Patiala and surrounding areas.</p>
       <div class="area-tags">
-        <span class="area-tag primary"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 14.6 4 9.2C4 5.2 7.1 2 11 2C11.4 2 11.7 2 12 2.1C12.3 2 12.6 2 13 2C16.9 2 20 5.2 20 9.2C20 14.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>South Windsor</span>
-        <span class="area-tag">Windsor</span>
-        <span class="area-tag">Richmond</span>
-        <span class="area-tag">Penrith</span>
-        <span class="area-tag">Blacktown</span>
-        <span class="area-tag">Western Sydney</span>
+        <span class="area-tag primary"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 14.6 4 9.2C4 5.2 7.1 2 11 2C11.4 2 11.7 2 12 2.1C12.3 2 12.6 2 13 2C16.9 2 20 5.2 20 9.2C20 14.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>Balbera, Patiala</span>
+        <span class="area-tag">Patiala</span>
+        <span class="area-tag">Nabha</span>
+        <span class="area-tag">Samana</span>
+        <span class="area-tag">Rajpura</span>
+        <span class="area-tag">Punjab</span>
       </div>
     </div>
     <div class="area-map reveal">
@@ -1699,8 +1866,8 @@
         <circle cx="200" cy="215" r="9" fill="#f59e0b"/>
         <circle cx="200" cy="215" r="16" stroke="#f59e0b" stroke-width="1.5" fill="none" opacity="0.5"/>
         <circle cx="200" cy="215" r="26" stroke="#f59e0b" stroke-width="1" fill="none" opacity="0.28"/>
-        <text x="215" y="212" fill="#ffffff" font-family="Poppins, sans-serif" font-size="13" font-weight="700">South Windsor</text>
-        <text x="215" y="230" fill="#b8b8b8" font-family="Inter, sans-serif" font-size="11">NSW, Australia</text>
+        <text x="215" y="212" fill="#ffffff" font-family="Poppins, sans-serif" font-size="13" font-weight="700">Balbera, Patiala</text>
+        <text x="215" y="230" fill="#b8b8b8" font-family="Inter, sans-serif" font-size="11">Punjab, India</text>
       </svg>
     </div>
   </div>
@@ -1715,12 +1882,12 @@
         <div class="eyebrow">Find Us</div>
         <h2>Our location. <span style="color:var(--accent);">Your project.</span></h2>
       </div>
-      <p>Based in South Windsor, INDOZ EARTHWORKS provides reliable earthmoving, excavation, landscaping and property services across South Windsor and surrounding areas.</p>
+      <p>Based in Balbera, Patiala, INDOZ provides reliable civil, excavation and demolition services across Patiala and surrounding areas.</p>
     </div>
 
     <div class="location-map-card reveal">
       <iframe
-        src="https://www.google.com/maps?q=250+Macquarie+St,+South+Windsor+NSW+2756,+Australia&output=embed"
+        src="https://www.google.com/maps?q=30.158110,76.365921&z=16&output=embed"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
         allowfullscreen>
@@ -1728,12 +1895,12 @@
 
       <div class="location-map-overlay">
         <div class="location-map-brand">
-          <img src="assets/images/logo.png" alt="INDOZ EARTHWORKS">
+          <img src="assets/images/logo1.png" alt="INDOZ">
         </div>
         <div class="location-map-label">Our Location</div>
-        <h3>South Windsor, NSW</h3>
-        <p>250 Macquarie St,<br>South Windsor NSW 2756, Australia</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=250+Macquarie+St,+South+Windsor+NSW+2756,+Australia" target="_blank" rel="noopener">Get Directions →</a>
+        <h3>Balbera, Patiala</h3>
+        <p>Balbehra Charason Road,<br>Balbera, Patiala, Punjab 147101, India<br><small style="opacity:.75">Lat 30.158110, Long 76.365921</small></p>
+        <a href="https://www.google.com/maps/search/?api=1&query=30.158110,76.365921" target="_blank" rel="noopener">Get Directions →</a>
       </div>
     </div>
   </div>
@@ -1742,7 +1909,7 @@
 <!-- ============ STRONG CTA ============ -->
 <section class="cta-strong">
   <div class="cta-bg">
-    <img src="https://images.unsplash.com/photo-1637669886956-bf0e1cc4f0d3?w=2200&q=80&auto=format&fit=crop" alt="Excavator ready for the next earthmoving project">
+    <img src="assets/images/cta-bg.jpg" alt="Excavator ready for the next project">
   </div>
   <div class="container">
     <div class="cta-inner reveal">
@@ -1751,9 +1918,9 @@
       <p>Tell us what you need and let's discuss the right solution for your project.</p>
       <div class="cta-buttons">
         <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
-        <a href="tel:+61491753347" class="btn btn-outline">Call Now</a>
+        <a href="tel:+919815936057" class="btn btn-outline">Call Now</a>
       </div>
-      <div class="cta-phone">or call <a href="tel:+61491753347">+61 491 753 347</a></div>
+      <div class="cta-phone">or call <a href="tel:+919815936057">+91 98159 36057</a></div>
     </div>
   </div>
 </section>
@@ -1761,39 +1928,69 @@
 <!-- ============ CONTACT ============ -->
 <section class="contact" id="contact">
   <div class="container contact-grid">
-    <div class="reveal">
+    <div class="contact-intro reveal">
       <div class="eyebrow">Get In Touch</div>
-      <h2>Let's talk about your project.</h2>
-      <div class="contact-info-block">
-        <div class="contact-info-label">Business</div>
-        <div class="contact-info-value">INDOZ EARTHWORKS</div>
-      </div>
-      <div class="contact-info-block">
-        <div class="contact-info-label">Location</div>
-        <div class="contact-info-value">250 Macquarie St, South Windsor NSW 2756, Australia</div>
-      </div>
-      <div class="contact-info-block">
-        <div class="contact-info-label">Business Type</div>
-        <div class="contact-info-value">Earthmoving &amp; Excavation</div>
-      </div>
-      <div class="contact-card">
-        <div class="contact-card-row">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 15C17.8 15.4 19.2 15.6 20.6 15.6C21.1 15.6 21.5 16 21.5 16.5V20.5C21.5 21 21.1 21.4 20.6 21.4C10.9 21.4 3 13.5 3 3.8C3 3.3 3.4 2.9 3.9 2.9H7.9C8.4 2.9 8.8 3.3 8.8 3.8C8.8 5.2 9 6.6 9.4 7.9C9.5 8.3 9.4 8.7 9.2 9L6.6 10.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span><a href="tel:+61491753347">+61 491 753 347</a></span>
+      <h2>Let's build something stronger together.</h2>
+      <p>Have a civil construction, excavation or demolition project in mind? Speak directly with our engineers. Share your requirements and our team will help you plan the next step.</p>
+
+      <div class="contact-facts">
+        <div class="contact-fact">
+          <div class="contact-fact-label">Company</div>
+          <div class="contact-fact-value">INDOZ GROUP</div>
         </div>
-        <div class="contact-card-row">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 14.6 4 9.2C4 5.2 7.1 2 11 2C11.4 2 11.7 2 12 2.1C12.3 2 12.6 2 13 2C16.9 2 20 5.2 20 9.2C20 14.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>
-          <span>250 Macquarie St, South Windsor NSW</span>
+        <div class="contact-fact">
+          <div class="contact-fact-label">Our Services</div>
+          <div class="contact-fact-value">Civil · Excavation · Demolition</div>
         </div>
-        <div class="contact-card-row">
-          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7V12L15 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>Mon &ndash; Sat, by appointment</span>
+        <div class="contact-fact">
+          <div class="contact-fact-label">Location</div>
+          <div class="contact-fact-value">Balbehra Charason Road, Balbera, Patiala, Punjab 147101, India</div>
+        </div>
+        <div class="contact-fact">
+          <div class="contact-fact-label">Our Promise</div>
+          <div class="contact-fact-value">Quality Work · On Time · Competitive Rates</div>
+        </div>
+      </div>
+
+      <h3 style="font:800 17px var(--font-d);color:#192333;margin:30px 0 13px">Speak with our engineers</h3>
+      <div class="contact-people">
+        <div class="contact-person-card">
+          <div class="contact-person-avatar">
+            <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          </div>
+          <div class="contact-person-details">
+            <strong>Varinder</strong>
+            <small>Civil Engineer</small>
+            <a class="contact-person-number" href="tel:+919815936057">+91 98159 36057</a>
+          </div>
+          <div class="contact-person-actions">
+            <a href="tel:+919815936057"><svg viewBox="0 0 24 24"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.8 16.1 14.7 16.5 14.9C17.8 15.4 19.2 15.6 20.6 15.6V20.5C20.6 21 20.2 21.4 19.7 21.4 10.9 21.4 3 13.5 3 3.8 3 3.3 3.4 2.9 3.9 2.9H7.9C8.4 2.9 8.8 3.3 8.8 3.8"/></svg>Call</a>
+            <a class="wa" href="https://wa.me/919815936057" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8.5 8.5c.7 2.5 2.5 4.3 5 5"/></svg>WhatsApp</a>
+          </div>
+        </div>
+        <div class="contact-person-card">
+          <div class="contact-person-avatar">
+            <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          </div>
+          <div class="contact-person-details">
+            <strong>Gurpiar</strong>
+            <small>Civil Engineer</small>
+            <a class="contact-person-number" href="tel:+61491753347">+61 491 753 347</a>
+          </div>
+          <div class="contact-person-actions">
+            <a href="tel:+61491753347"><svg viewBox="0 0 24 24"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.8 16.1 14.7 16.5 14.9C17.8 15.4 19.2 15.6 20.6 15.6V20.5C20.6 21 20.2 21.4 19.7 21.4 10.9 21.4 3 13.5 3 3.8 3 3.3 3.4 2.9 3.9 2.9H7.9C8.4 2.9 8.8 3.3 8.8 3.8"/></svg>Call</a>
+            <a class="wa" href="https://wa.me/61491753347" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8.5 8.5c.7 2.5 2.5 4.3 5 5"/></svg>WhatsApp</a>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="reveal">
       <div class="form-card">
+        <div class="contact-form-heading">
+          <h3>Request a Free Quote</h3>
+          <p>Tell us about your project. Our team will get back to you.</p>
+        </div>
         <form id="quoteForm">
           <div class="form-row">
             <div class="form-group">
@@ -1814,11 +2011,12 @@
               <label for="fservice">Service Required <span class="req">*</span></label>
               <select id="fservice" name="fservice" required>
                 <option value="">Select a service</option>
-                <option>Earthmoving</option>
+                <option>Structure Demolition</option>
+                <option>Earthworks</option>
                 <option>Excavation</option>
-                <option>Driveway</option>
-                <option>Turf</option>
-                <option>Landscaping</option>
+                <option>Concrete Structures / Bridge Slabs / PCC</option>
+                <option>Stormwater &amp; Drainage</option>
+                <option>Labour Intensive Jobs</option>
                 <option>Other</option>
               </select>
             </div>
@@ -1842,7 +2040,7 @@
         <div class="form-success" id="formSuccess">
           <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M8 12.5L11 15.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <h3>Thanks &mdash; we've got your details.</h3>
-          <p>We'll be in touch shortly to discuss your project. For anything urgent, call +61 491 753 347.</p>
+          <p>We'll be in touch shortly to discuss your project. For anything urgent, call +91 98159 36057.</p>
         </div>
       </div>
     </div>
@@ -1854,10 +2052,10 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a href="#home" class="footer-logo" aria-label="INDOZ EARTHWORKS Home">
-          <img src="assets/images/logo.png" alt="INDOZ EARTHWORKS" class="footer-brand-logo">
+        <a href="#home" class="footer-logo" aria-label="INDOZ Home">
+          <img src="assets/images/logo1.png" alt="INDOZ" class="footer-brand-logo">
         </a>
-        <p class="footer-desc">Reliable earthmoving, excavation, landscaping and property solutions across South Windsor and surrounding areas.</p>
+        <p class="footer-desc">INDOZ GROUP – Civil | Excavation | Demolition. Building a Stronger Tomorrow. Quality Work | On Time | Competitive Rates.</p>
         <div class="grade-line" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
@@ -1876,27 +2074,32 @@
       <div class="footer-col">
         <h4>Services</h4>
         <ul>
-          <li><a href="#services">Earthmoving</a></li>
+          <li><a href="#services">Structure Demolition</a></li>
+          <li><a href="#services">Earthworks</a></li>
           <li><a href="#services">Excavation</a></li>
-          <li><a href="#services">Driveways</a></li>
-          <li><a href="#services">Turf</a></li>
-          <li><a href="#services">Landscaping</a></li>
+          <li><a href="#services">Concrete &amp; Bridge Slabs</a></li>
+          <li><a href="#services">Stormwater &amp; Drainage</a></li>
+          <li><a href="#services">Labour Intensive Jobs</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Contact</h4>
-        <div class="footer-contact-item">
+<div class="footer-contact-item">
           <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 15C17.8 15.4 19.2 15.6 20.6 15.6C21.1 15.6 21.5 16 21.5 16.5V20.5C21.5 21 21.1 21.4 20.6 21.4C10.9 21.4 3 13.5 3 3.8C3 3.3 3.4 2.9 3.9 2.9H7.9C8.4 2.9 8.8 3.3 8.8 3.8C8.8 5.2 9 6.6 9.4 7.9C9.5 8.3 9.4 8.7 9.2 9L6.6 10.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <a href="tel:+61491753347">+61 491 753 347</a>
+          <a href="tel:+919815936057">Varinder (Civil Engineer): +91 98159 36057</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 15C17.8 15.4 19.2 15.6 20.6 15.6C21.1 15.6 21.5 16 21.5 16.5V20.5C21.5 21 21.1 21.4 20.6 21.4C10.9 21.4 3 13.5 3 3.8C3 3.3 3.4 2.9 3.9 2.9H7.9C8.4 2.9 8.8 3.3 9.4 7.9L9.2 9L6.6 10.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a href="tel:+61491753347">Gurpiar (Civil Engineer): +61 491 753 347</a>
         </div>
         <div class="footer-contact-item">
           <svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 14.6 4 9.2C4 5.2 7.1 2 11 2C11.4 2 11.7 2 12 2.1C12.3 2 12.6 2 13 2C16.9 2 20 5.2 20 9.2C20 14.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>
-          <span>250 Macquarie St, South Windsor NSW</span>
+          <span>Balbehra Charason Road, Balbera, Patiala, PB 147101</span>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2026 INDOZ EARTHWORKS. All Rights Reserved.</p>
+      <p>&copy; 2026 INDOZ GROUP. All Rights Reserved.</p>
       <div class="footer-legal">
         <a href="#">Privacy Policy</a>
         <a href="#">Terms &amp; Conditions</a>
@@ -1982,7 +2185,7 @@ mobileMenu.querySelectorAll('a').forEach(a => {
   // Contact form -> sends details to WhatsApp
   const form = document.getElementById('quoteForm');
   const success = document.getElementById('formSuccess');
-  const WHATSAPP_NUMBER = '61491753347'; // +61 491 753 347 (no + or spaces for wa.me link)
+  const WHATSAPP_NUMBER = '919815936057'; // +91 98159 36057 (no + or spaces for wa.me link)
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -1995,7 +2198,7 @@ mobileMenu.querySelectorAll('a').forEach(a => {
     const details = document.getElementById('fdetails').value.trim();
 
     const messageLines = [
-      '🚧 *New Quote Request — INDOZ EARTHWORKS* 🚧',
+      '🚧 *New Quote Request — INDOZ* 🚧',
       '',
       `👤 *Name:* ${name}`,
       `📞 *Phone:* ${phone}`,
