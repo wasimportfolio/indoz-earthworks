@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INDOZ GROUP | Civil, Excavation & Demolition Services</title>
-<meta name="description" content="INDOZ GROUP provides civil, excavation and demolition services including structure demolition, earthworks, concrete structures, bridge slabs, PCC and stormwater &amp; drainage. Quality work, on time, competitive rates. Get in touch for a quote.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" type="image/png" href="assets/images/logo1.png">
+<link rel="apple-touch-icon" href="assets/images/logo1.png">
+<title>INDOZ GROUP | PSC Girder, Civil, Bridge & Infrastructure Works</title>
+<meta name="description" content="INDOZ GROUP specialises in PSC girder work, post-tension girders, stressing and grouting, road marking and signage, bridge and concrete works, drainage, demolition and earthworks across Punjab, Haryana, Uttar Pradesh, Madhya Pradesh, Gujarat, Bihar and pan India.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1394,9 +1397,62 @@ iframe{width:100%;max-width:100%;border:0;}
     .hero-person{width:100%;max-width:320px}
   }
 
+
+  .hero-speciality{
+    display:inline-flex;align-items:center;gap:9px;margin:0 0 15px;
+    padding:9px 14px;border:1px solid rgba(245,158,11,.65);border-radius:6px;
+    background:rgba(245,158,11,.16);color:#ffc04d;font:800 11px var(--font-d);
+    letter-spacing:.13em;text-transform:uppercase;
+  }
+  .hero-speciality:before{content:'';width:7px;height:7px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.16)}
+
+
+  .services-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+  @media(max-width:960px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:640px){.services-grid{grid-template-columns:1fr}}
+
+
+  /* ---------- INDOZ branded loading screen ---------- */
+  #site-loader{
+    position:fixed;inset:0;z-index:99999;
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:22px;
+    background:#0d0d0d;
+    opacity:1;visibility:visible;
+    transition:opacity .65s ease,visibility .65s ease;
+  }
+  #site-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+  #site-loader .loader-logo{
+    width:min(230px,62vw);height:auto;max-height:150px;
+    object-fit:contain;
+    animation:loaderLogoIn .9s ease both,loaderLogoPulse 1.8s ease-in-out .9s infinite;
+  }
+#site-loader {
+    background: #ffffff;
+}
+
+#site-loader .loader-line{
+    width:150px;height:3px;border-radius:10px;overflow:hidden;
+    background:rgba(0,0,0,.10);
+}
+
+#site-loader .loader-line::after{
+    content:'';display:block;width:45%;height:100%;border-radius:10px;
+    background:#f59e0b;
+    animation:loaderProgress 1.2s ease-in-out infinite;
+}
+  @keyframes loaderLogoIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes loaderLogoPulse{0%,100%{filter:drop-shadow(0 0 0 rgba(245,158,11,0))}50%{filter:drop-shadow(0 0 16px rgba(245,158,11,.3))}}
+  @keyframes loaderProgress{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
+  @media(prefers-reduced-motion:reduce){#site-loader .loader-logo,#site-loader .loader-line::after{animation:none}}
 </style>
 </head>
 <body>
+<!-- INDOZ logo intro: shown before the website becomes visible -->
+<div id="site-loader" role="status" aria-label="Loading INDOZ GROUP website">
+  <img src="assets/images/logo1.png" alt="INDOZ GROUP" class="loader-logo">
+  <div class="loader-line" aria-hidden="true"></div>
+</div>
 
 <!-- ============ NAVBAR ============ -->
 <nav class="navbar" id="navbar">
@@ -1449,9 +1505,10 @@ iframe{width:100%;max-width:100%;border:0;}
   </div>
   <div class="container hero-inner">
     <div class="hero-content">
-      <div class="hero-label">INDOZ GROUP &nbsp;|&nbsp; Civil &bull; Excavation &bull; Demolition</div>
+      <div class="hero-label">INDOZ GROUP &nbsp;|&nbsp; Civil &bull; Bridge &bull; Infrastructure Works</div>
+      <div class="hero-speciality">SPECIALISED IN PSC GIRDER WORK</div>
       <h1>Building a<br><em>Stronger Tomorrow.</em></h1>
-      <p class="lead">From structure demolition and earthworks to concrete structures, bridge slabs, PCC and stormwater &amp; drainage, INDOZ GROUP delivers quality work, on time, at competitive rates.</p>
+      <p class="lead">Specialists in PSC girder work, post-tension girders, stressing and grouting, bridge structures, road works, drainage, demolition and earthworks. Quality work, on time, at competitive rates.</p>
       <div class="hero-people" aria-label="Contact our civil engineers">
         <div class="hero-person">
           <span class="hero-person-icon"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
@@ -1542,9 +1599,9 @@ iframe{width:100%;max-width:100%;border:0;}
     </div>
     <div class="reveal">
       <div class="eyebrow">About Indoz</div>
-      <h2>Civil. Excavation. <span class="hl">Demolition.</span></h2>
-      <p>INDOZ is a civil, excavation and demolition contractor delivering quality work, on time and at competitive rates, with proven expertise in labour intensive jobs.</p>
-      <p>Whether you need structure demolition, earthworks, concrete structures, bridge slabs or PCC, or stormwater &amp; drainage, our goal is to get the job done efficiently and professionally.</p>
+      <h2>Specialists in <span class="hl">PSC Girder &amp; Infrastructure Works.</span></h2>
+      <p>INDOZ GROUP undertakes specialised PSC girder and infrastructure works, including post-tension girders, stressing and grouting, and bridge construction activities.</p>
+      <p>Our work also covers road marking and signage, drain works, pile caps, pier caps, deck slabs, friction slab casting and erection, demolition, stormwater and drainage, and earthworks. We focus on quality execution, timely delivery and competitive rates.</p>
       <div class="about-features">
         <div class="about-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quality Work</div>
         <div class="about-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>On Time</div>
@@ -1568,75 +1625,53 @@ iframe{width:100%;max-width:100%;border:0;}
 
     <div class="services-grid reveal-stagger reveal">
       <div class="service-card stagger-child">
-        <div class="service-media">
-          <img src="assets/images/service-earthworks.jpg" alt="Earthworks and site grading">
-          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 20L9 8L13 15L16 10L21 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        </div>
-        <div class="service-body">
-          <h3>Earthworks</h3>
-          <p>Professional earthworks including site preparation, cut and fill, levelling and grading for civil projects.</p>
-          <a href="#contact" class="service-link">Explore Service <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
+        <div class="service-media"><img src="assets/images/service-concrete.jpg" alt="Prestressed concrete PSC girder bridge work"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 18H21M5 18V10H19V18M8 10V6H16V10M2 6H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="service-body"><h3>PSC Girder Work</h3><p>Specialised prestressed concrete (PSC) girder works for bridge and infrastructure projects.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
 
       <div class="service-card stagger-child">
-        <div class="service-media">
-          <img src="assets/images/service-excavation.jpg" alt="Excavator carrying out excavation for a property project">
-          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20H20M6 20V13L9 10L12 13L15 8L18 13V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        </div>
-        <div class="service-body">
-          <h3>Excavation</h3>
-          <p>Reliable excavation for site preparation, foundations, trenches and civil projects.</p>
-          <a href="#contact" class="service-link">Explore Service <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
+        <div class="service-media"><img src="assets/images/service-concrete.jpg" alt="Post tension concrete girder construction"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19H20M6 19V8H18V19M9 8V5H15V8M3 5H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+        <div class="service-body"><h3>Post-Tension Girder</h3><p>Post-tension girder construction and related bridge structural works.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
 
       <div class="service-card stagger-child">
-        <div class="service-media">
-          <img src="assets/images/service-demolition.jpg" alt="Structure demolition with heavy machinery">
-          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20L9 4H15L20 20M6.5 14H17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        </div>
-        <div class="service-body">
-          <h3>Structure Demolition</h3>
-          <p>Safe and efficient demolition of structures, with site clearing and debris removal.</p>
-          <a href="#contact" class="service-link">Explore Service <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
+        <div class="service-media"><img src="assets/images/service-concrete.jpg" alt="Post tension girder stressing and grouting operation"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3V21M5 8H19M5 16H19M8 5L5 8L8 11M16 13L19 16L16 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="service-body"><h3>Stressing &amp; Grouting Work</h3><p>Stressing and grouting activities for post-tensioned concrete girder and bridge works.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
 
       <div class="service-card stagger-child">
-        <div class="service-media">
-          <img src="assets/images/service-concrete.jpg" alt="Concrete structures and bridge slab works">
-          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 5 15.5 5 10.5C5 6.9 7.7 4 11 4C11 4 12 6 12 8C12 6 13 4 13 4C16.3 4 19 6.9 19 10.5C19 15.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        </div>
-        <div class="service-body">
-          <h3>Concrete Structures, Bridge Slabs &amp; PCC</h3>
-          <p>Concrete structures, bridge slabs and PCC works built to last and delivered to specification.</p>
-          <a href="#contact" class="service-link">Explore Service <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
+        <div class="service-media"><img src="assets/images/service-labour.jpg" alt="Highway road marking and road signage installation"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3L21 20H3L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9V14M12 17V17.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+        <div class="service-body"><h3>Road Marking &amp; Signage</h3><p>Road marking and signage works to support clear guidance and safer road movement.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
 
       <div class="service-card stagger-child">
-        <div class="service-media">
-          <img src="assets/images/service-drainage.jpg" alt="Stormwater and drainage trench works">
-          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3C13 6 15 7.5 18 8C15 8.5 13 10 12 13C11 10 9 8.5 6 8C9 7.5 11 6 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 21C5 18 7 16 9 16M19 21C19 18 17 16 15 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        </div>
-        <div class="service-body">
-          <h3>Stormwater &amp; Drainage</h3>
-          <p>Stormwater and drainage installation, trenching and pipework for sites and infrastructure.</p>
-          <a href="#contact" class="service-link">Explore Service <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
+        <div class="service-media"><img src="assets/images/service-drainage.jpg" alt="Civil drain construction work"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 8H21M5 8V19H19V8M8 12H16M8 16H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+        <div class="service-body"><h3>Drain Work</h3><p>Drain construction and associated civil works for infrastructure and road projects.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
 
       <div class="service-card stagger-child">
-        <div class="service-media">
-          <img src="assets/images/service-labour.jpg" alt="Labour intensive civil works">
-          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" stroke="currentColor" stroke-width="1.8"/><path d="M9 20V15H15V20M2 10L12 4L22 10" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
-        </div>
-        <div class="service-body">
-          <h3>Expertise in Labour Intensive Jobs</h3>
-          <p>Experienced crews for labour intensive civil jobs, tailored to your project requirements.</p>
-          <a href="#contact" class="service-link">Explore Service <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
+        <div class="service-media"><img src="assets/images/service-concrete.jpg" alt="Bridge pile cap pier cap and deck slab construction"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 8H21M5 8V20M19 8V20M8 8V5H16V8M3 20H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+        <div class="service-body"><h3>Pile Cap, Pier Cap &amp; Deck Slab</h3><p>Reinforced concrete substructure and superstructure works, including pile caps, pier caps and deck slabs.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="service-card stagger-child">
+        <div class="service-media"><img src="assets/images/service-demolition.jpg" alt="Structure demolition with heavy construction equipment"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20L9 4H15L20 20M6.5 14H17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="service-body"><h3>Demolition Work</h3><p>Structure demolition and associated site clearance works for civil and infrastructure projects.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="service-card stagger-child">
+        <div class="service-media"><img src="assets/images/service-drainage.jpg" alt="Stormwater drainage pipeline and infrastructure"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3C13 6 15 7.5 18 8C15 8.5 13 10 12 13C11 10 9 8.5 6 8C9 7.5 11 6 12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="M5 21C5 18 7 16 9 16M19 21C19 18 17 16 15 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div></div>
+        <div class="service-body"><h3>Stormwater &amp; Drainage</h3><p>Stormwater management, drainage pipelines and related site infrastructure works.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="service-card stagger-child">
+        <div class="service-media"><img src="assets/images/service-earthworks.jpg" alt="Earthmoving and site preparation with excavator"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 20L9 8L13 15L16 10L21 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="service-body"><h3>Earthwork</h3><p>Earthmoving, site preparation, cutting, filling, levelling and grading for infrastructure works.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="service-card stagger-child">
+        <div class="service-media"><img src="assets/images/service-concrete.jpg" alt="Friction slab casting and erection on bridge project"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19H20M6 19V10H18V19M9 10V6H15V10M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="service-body"><h3>Friction Slab Casting &amp; Erection</h3><p>Friction slab casting and erection activities as part of bridge and infrastructure construction.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
     </div>
   </div>
@@ -1649,9 +1684,9 @@ iframe{width:100%;max-width:100%;border:0;}
   </div>
   <div class="container">
     <div class="featured-inner reveal">
-      <div class="eyebrow">Every Project, Handled Right</div>
-      <h2><span class="line">Your project.</span><span class="line">Our machinery.</span><span class="line acc">Professional results.</span></h2>
-      <p>From demolition and earthworks to concrete structures and drainage, we provide practical civil solutions tailored to your project.</p>
+      <div class="eyebrow">Specialised Infrastructure Capability</div>
+      <h2><span class="line">PSC girders.</span><span class="line">Bridge structures.</span><span class="line acc">Built with precision.</span></h2>
+      <p>From PSC and post-tension girders to stressing, grouting, deck slabs, friction slabs and supporting civil works, INDOZ GROUP is ready to discuss your infrastructure requirements.</p>
       <a href="#contact" class="btn btn-primary">Request a Quote
         <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
@@ -1843,15 +1878,16 @@ iframe{width:100%;max-width:100%;border:0;}
   <div class="container area-grid">
     <div class="reveal">
       <div class="eyebrow">Where We Work</div>
-      <h2>Serving Patiala &amp; surrounding areas</h2>
-      <p>INDOZ provides civil, excavation and demolition services for customers in Patiala and surrounding areas.</p>
+      <h2>Local service with pan-India project coverage</h2>
+      <p>INDOZ GROUP undertakes projects across India, with service coverage including Punjab, Haryana, Uttar Pradesh, Madhya Pradesh, Gujarat and Bihar. Contact our team to discuss your project location.</p>
       <div class="area-tags">
-        <span class="area-tag primary"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 14.6 4 9.2C4 5.2 7.1 2 11 2C11.4 2 11.7 2 12 2.1C12.3 2 12.6 2 13 2C16.9 2 20 5.2 20 9.2C20 14.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>Balbera, Patiala</span>
-        <span class="area-tag">Patiala</span>
-        <span class="area-tag">Nabha</span>
-        <span class="area-tag">Samana</span>
-        <span class="area-tag">Rajpura</span>
-        <span class="area-tag">Punjab</span>
+        <span class="area-tag primary">Punjab</span>
+        <span class="area-tag">Haryana</span>
+        <span class="area-tag">Uttar Pradesh</span>
+        <span class="area-tag">Madhya Pradesh</span>
+        <span class="area-tag">Gujarat</span>
+        <span class="area-tag">Bihar</span>
+        <span class="area-tag">All India</span>
       </div>
     </div>
     <div class="area-map reveal">
@@ -1882,7 +1918,7 @@ iframe{width:100%;max-width:100%;border:0;}
         <div class="eyebrow">Find Us</div>
         <h2>Our location. <span style="color:var(--accent);">Your project.</span></h2>
       </div>
-      <p>Based in Balbera, Patiala, INDOZ provides reliable civil, excavation and demolition services across Patiala and surrounding areas.</p>
+      <p>INDOZ GROUP is available for infrastructure and civil projects across India, including Punjab, Haryana, Uttar Pradesh, Madhya Pradesh, Gujarat and Bihar.</p>
     </div>
 
     <div class="location-map-card reveal">
@@ -2011,12 +2047,16 @@ iframe{width:100%;max-width:100%;border:0;}
               <label for="fservice">Service Required <span class="req">*</span></label>
               <select id="fservice" name="fservice" required>
                 <option value="">Select a service</option>
-                <option>Structure Demolition</option>
-                <option>Earthworks</option>
-                <option>Excavation</option>
-                <option>Concrete Structures / Bridge Slabs / PCC</option>
+                <option>PSC Girder Work</option>
+                <option>Post-Tension Girder</option>
+                <option>Stressing &amp; Grouting Work</option>
+                <option>Road Marking &amp; Signage</option>
+                <option>Drain Work</option>
+                <option>Pile Cap, Pier Cap &amp; Deck Slab Work</option>
+                <option>Demolition Work</option>
                 <option>Stormwater &amp; Drainage</option>
-                <option>Labour Intensive Jobs</option>
+                <option>Earthwork</option>
+                <option>Friction Slab Casting &amp; Erection Work</option>
                 <option>Other</option>
               </select>
             </div>
@@ -2226,6 +2266,27 @@ mobileMenu.querySelectorAll('a').forEach(a => {
 
     window.open(whatsappURL, '_blank');
   });
+</script>
+<script>
+  // Reveal the website after the page assets have loaded (with a safety timeout).
+  (() => {
+    const loader = document.getElementById('site-loader');
+    if (!loader) return;
+    const startedAt = Date.now();
+    let finished = false;
+    const hideLoader = () => {
+      if (finished) return;
+      finished = true;
+      const wait = Math.max(0, 1400 - (Date.now() - startedAt));
+      setTimeout(() => {
+        loader.classList.add('is-hidden');
+        setTimeout(() => loader.remove(), 750);
+      }, wait);
+    };
+    if (document.readyState === 'complete') hideLoader();
+    else window.addEventListener('load', hideLoader, { once: true });
+    setTimeout(hideLoader, 7000);
+  })();
 </script>
 </body>
 </html>
