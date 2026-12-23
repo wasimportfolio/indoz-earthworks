@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/images/logo1.png">
+<link rel="apple-touch-icon" href="assets/images/logo1.png">
+<title>INDOZ GROUP | PSC Girder, Civil, Bridge & Infrastructure Works</title>
+<meta name="description" content="INDOZ GROUP specialises in PSC girder work, post-tension girders, stressing and grouting, road marking and signage, bridge and concrete works, drainage, demolition and earthworks across Punjab, Haryana, Uttar Pradesh, Madhya Pradesh, Gujarat, Bihar and pan India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#0d0d0d;
+    --bg-1:#141414;
+    --bg-2:#1c1c1c;
+    --bg-2-hover:#232323;
+    --line:rgba(255,255,255,0.09);
+    --accent:#f59e0b;
+    --accent-dim:#c9820a;
+    --accent-glow:rgba(245,158,11,0.35);
+    --white:#ffffff;
+    --muted:#b8b8b8;
+    --muted-dim:#87847e;
+    --light:#f5f5f3;
+    --light-2:#ece9e2;
+    --ink:#17140f;
+    --ink-muted:#5a564d;
+    --font-d:'Poppins',sans-serif;
+    --font-b:'Inter',sans-serif;
+    --container:1280px;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  body{
+    background:var(--bg-0);
+    color:var(--white);
+    font-family:var(--font-b);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+  input,select,textarea{font-family:inherit;}
+  .container{max-width:var(--container);margin:0 auto;padding:0 32px;}
+  section{position:relative;}
+  ::selection{background:var(--accent);color:#111;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  h1,h2,h3,h4{font-family:var(--font-d);font-weight:800;line-height:1.08;letter-spacing:-0.01em;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--font-d);font-weight:700;font-size:12.5px;
+    letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:26px;height:2px;background:var(--accent);
+    display:inline-block;
+  }
+
+  /* ---------- Signature motif: grade ruler ---------- */
+  .grade-line{
+    display:flex;align-items:flex-end;gap:0;
+    height:20px;
+    opacity:0.55;
+  }
+  .grade-line span{
+    flex:1;border-left:1px solid var(--muted-dim);height:7px;
+  }
+  .grade-line span:nth-child(5n){height:14px;border-left-color:var(--accent);}
+  .grade-line.on-light span{border-left-color:#c9c4b7;}
+  .grade-line.on-light span:nth-child(5n){border-left-color:var(--accent-dim);}
+
+  .contour-bg{
+    position:absolute; inset:0; pointer-events:none; z-index:0;
+    opacity:0.5;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:16px 30px;
+    font-family:var(--font-d);font-weight:700;font-size:13.5px;
+    letter-spacing:0.05em;text-transform:uppercase;
+    border-radius:8px;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--accent);color:#191305;
+    box-shadow:0 0 0 0 rgba(245,158,11,0);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 30px -10px var(--accent-glow);background:#ffb428;}
+  .btn-outline{
+    background:transparent;color:var(--white);
+    border:1.5px solid rgba(255,255,255,0.35);
+  }
+  .btn-outline:hover{transform:translateY(-3px);border-color:var(--accent);color:var(--accent);}
+  .btn-outline.dark{color:var(--ink);border-color:rgba(23,20,15,0.35);}
+  .btn-outline.dark:hover{border-color:var(--ink);color:var(--ink);}
+  .btn-sm{padding:12px 20px;font-size:12px;}
+  .btn svg{width:16px;height:16px;flex-shrink:0;}
+
+  /* ---------- Navbar ---------- */
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:900;
+
+  padding:14px 0;
+
+  /* Logo clear-aa theriyum */
+  background:rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+
+  transition:
+    padding .35s ease,
+    background .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
+
+  border-bottom:1px solid rgba(255,255,255,0.12);
+}
+.navbar.scrolled{
+  padding:11px 0;
+
+  background:rgba(15,15,15,0.72);
+
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+
+  border-bottom-color:rgba(255,255,255,0.12);
+
+  box-shadow:0 8px 25px -18px rgba(0,0,0,0.45);
+}
+
+
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+  .logo{
+    display:flex;
+    align-items:center;
+    width:205px;
+    height:72px;
+    flex-shrink:0;
+  }
+  .brand-logo{
+    display:block;
+    width:100%;
+    height:72px;
+    object-fit:contain;
+    object-position:left center;
+  }
+  .logo-mark{
+    width:38px;height:38px;border-radius:9px;
+    background:linear-gradient(145deg, var(--accent), #b9770e);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    box-shadow:0 6px 16px -6px var(--accent-glow);
+  }
+  .logo-mark svg{width:21px;height:21px;}
+  .logo-text span{color:var(--accent);}
+  .nav-links{display:flex;align-items:center;gap:38px;}
+  .nav-links a{
+    font-family:var(--font-d);font-weight:600;font-size:13.5px;
+    letter-spacing:0.03em;text-transform:uppercase;
+    color:var(--muted);
+    position:relative;
+    padding-bottom:4px;
+    transition:color .2s ease;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover{color:var(--white);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:flex;align-items:center;gap:18px;}
+  .nav-phone{
+    display:flex;align-items:center;gap:8px;
+    font-family:var(--font-d);font-weight:700;font-size:13.5px;
+    color:var(--white);
+  }
+  .nav-phone svg{width:16px;height:16px;color:var(--accent);}
+  .hamburger{
+    display:none;flex-direction:column;justify-content:center;gap:5px;
+    width:42px;height:42px;border-radius:8px;
+    background:var(--bg-2);
+  }
+  .hamburger span{width:18px;height:2px;background:var(--white);margin:0 auto;transition:transform .3s ease, opacity .3s ease;}
+  .hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .hamburger.active span:nth-child(2){opacity:0;}
+  .hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+.mobile-menu{
+  position:fixed;
+  inset:0;
+  z-index:950;
+  background:rgba(10,10,10,0.98);
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  gap:18px;
+
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-10px);
+
+  transition:
+    opacity .3s ease,
+    transform .3s ease,
+    visibility .3s ease;
+}
+
+.mobile-menu.open{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+.mobile-menu a{
+  font-family:var(--font-d);
+  font-weight:700;
+  font-size:20px;
+  line-height:1.2;
+  text-transform:uppercase;
+  letter-spacing:0.02em;
+}
+
+.mobile-menu .btn{
+  margin-top:8px;
+  padding:14px 26px;
+  font-size:13px;
+  border-radius:8px;
+}
+
+.mobile-menu-close{
+  position:absolute;
+  top:22px;
+  right:22px;
+
+  width:42px;
+  height:42px;
+
+  border:none;
+  border-radius:9px;
+
+  background:#1b1b1b;
+  color:#fff;
+
+  font-size:32px;
+  font-weight:300;
+  line-height:1;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  cursor:pointer;
+
+  transition:
+    background .25s ease,
+    transform .25s ease;
+}
+
+.mobile-menu-close:hover{
+  background:#292929;
+  transform:rotate(90deg);
+}
+
+@media (max-width:960px){
+  .navbar.menu-open .logo{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
+
+  .navbar.menu-open{
+    z-index:1000;
+  }
+
+  .navbar.menu-open .hamburger{
+    position:relative;
+    z-index:1001;
+  }
+}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:flex-end;
+    position:relative;
+    overflow:hidden;
+    padding-top:120px;
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+  }
+  .hero-bg img{
+    width:100%;height:100%;object-fit:cover;object-position:60% 45%;
+    transform:scale(1.08);
+    animation:heroZoom 16s ease-out forwards;
+  }
+  @keyframes heroZoom{ to{ transform:scale(1);} }
+  .hero-bg::after{
+    content:'';position:absolute;inset:0;
+    background:
+      linear-gradient(90deg, rgba(10,10,10,0.96) 4%, rgba(10,10,10,0.78) 32%, rgba(10,10,10,0.42) 62%, rgba(10,10,10,0.35) 100%),
+      linear-gradient(0deg, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.05) 38%);
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    width:100%;
+    padding-bottom:100px;
+  }
+  .hero-content{max-width:760px;}
+  .hero-label{
+    font-family:var(--font-d);font-weight:700;font-size:12.5px;
+    letter-spacing:0.24em;text-transform:uppercase;color:var(--accent);
+    margin-bottom:22px;
+    opacity:0;transform:translateY(16px);
+    animation:riseIn .8s ease forwards .2s;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 6.2vw, 5.2rem);
+    color:var(--white);
+    margin-bottom:26px;
+    opacity:0;transform:translateY(24px);
+    animation:riseIn .9s ease forwards .35s;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--accent);
+  }
+  .hero p.lead{
+    font-size:17px;color:var(--muted);max-width:520px;margin-bottom:36px;
+    opacity:0;transform:translateY(20px);
+    animation:riseIn .9s ease forwards .5s;
+  }
+  .hero-buttons{
+    display:flex;gap:16px;flex-wrap:wrap;margin-bottom:44px;
+    opacity:0;transform:translateY(20px);
+    animation:riseIn .9s ease forwards .65s;
+  }
+  .hero-trust{
+    display:flex;align-items:center;gap:16px;
+    opacity:0;transform:translateY(20px);
+    animation:riseIn .9s ease forwards .8s;
+  }
+  .hero-stars{display:flex;gap:3px;}
+  .hero-stars svg{width:16px;height:16px;color:var(--accent);}
+  .hero-trust-text{font-size:13.5px;color:var(--muted);}
+  .hero-trust-text strong{color:var(--white);font-family:var(--font-d);}
+  @keyframes riseIn{ to{opacity:1;transform:translateY(0);} }
+
+  .scroll-cue{
+    position:absolute;bottom:34px;left:32px;z-index:2;
+    display:flex;align-items:center;gap:10px;
+    font-family:var(--font-d);font-weight:600;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--muted);
+  }
+  .scroll-cue .dot{
+    width:26px;height:1px;background:var(--muted);position:relative;overflow:hidden;
+  }
+  .scroll-cue .dot::after{
+    content:'';position:absolute;left:-100%;top:0;width:100%;height:100%;background:var(--accent);
+    animation:scrollSlide 2.4s ease-in-out infinite;
+  }
+  @keyframes scrollSlide{ 0%{left:-100%;} 50%{left:0;} 100%{left:100%;} }
+  @media (max-width:1000px){.container{padding:0 22px;}}
+
+  /* ---------- Floating mobile CTA ---------- */
+  .mobile-cta-bar{
+    display:none;
+    position:fixed;bottom:0;left:0;right:0;z-index:800;
+    background:rgba(13,13,13,0.97);
+    backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    padding:12px 16px;
+    gap:10px;
+  }
+  .mobile-cta-bar a{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px;border-radius:9px;
+    font-family:var(--font-d);font-weight:700;font-size:13px;letter-spacing:0.03em;text-transform:uppercase;
+  }
+  .mobile-cta-bar a svg{width:16px;height:16px;}
+  .mobile-cta-bar a.call{background:var(--bg-2);color:var(--white);border:1px solid var(--line);}
+  .mobile-cta-bar a.quote{background:var(--accent);color:#191305;}
+
+  /* ---------- Desktop floating phone + WhatsApp buttons ---------- */
+  .desktop-float-contact{display:none;}
+  @media (min-width:961px){
+    .desktop-float-contact{
+      display:flex;flex-direction:column;gap:13px;position:fixed;right:25px;bottom:26px;
+      z-index:9999;
+    }
+    .desktop-float-contact a{
+      width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      color:#fff;box-shadow:0 7px 22px rgba(0,0,0,.24);
+      transition:transform .2s ease,box-shadow .2s ease;
+    }
+    .desktop-float-contact a:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 10px 26px rgba(0,0,0,.3);}
+    .desktop-float-contact a.phone{background:#f59e0b;}
+    .desktop-float-contact a.whatsapp{background:#25D366;}
+    .desktop-float-contact svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+    .desktop-float-contact .wa-icon{fill:currentColor;stroke:none;width:31px;height:31px;}
+  }
+
+  /* ---------- Stats strip ---------- */
+  .stats-strip{
+    background:var(--bg-1);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:52px 0;
+  }
+  .stats-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  .stat-item{
+    text-align:center;padding:0 12px;
+    border-left:1px solid var(--line);
+  }
+  .stat-item:first-child{border-left:none;}
+  .stat-num{
+    font-family:var(--font-d);font-weight:800;font-size:clamp(1.8rem,3vw,2.6rem);
+    color:var(--accent);margin-bottom:6px;
+    display:flex;align-items:center;justify-content:center;gap:4px;
+  }
+  .stat-num svg{width:22px;height:22px;}
+  .stat-label{
+    font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);
+    font-family:var(--font-d);font-weight:600;
+  }
+
+  /* ---------- About ---------- */
+  .about{padding:130px 0;background:var(--bg-0);}
+  .about-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;
+  }
+  .about-img{
+    position:relative;border-radius:var(--radius);overflow:hidden;
+    aspect-ratio:4/5;
+  }
+  .about-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease;}
+  .about-img:hover img{transform:scale(1.05);}
+  .about-img::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(0deg, rgba(10,10,10,0.55) 0%, transparent 45%);
+  }
+  .about-tag{
+    position:absolute;bottom:22px;left:22px;z-index:2;
+    background:rgba(13,13,13,0.85);backdrop-filter:blur(6px);
+    border:1px solid var(--line);
+    padding:14px 18px;border-radius:10px;
+    font-family:var(--font-d);font-weight:700;font-size:13px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .about-tag svg{width:18px;height:18px;color:var(--accent);}
+  .about h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin-bottom:22px;}
+  .about h2 .hl{color:var(--accent);}
+  .about p{color:var(--muted);font-size:15.5px;margin-bottom:16px;max-width:520px;}
+  .about-features{margin:28px 0 34px;display:flex;flex-direction:column;gap:14px;}
+  .about-feature{display:flex;align-items:center;gap:12px;font-family:var(--font-d);font-weight:600;font-size:15px;}
+  .about-feature .check{
+    width:26px;height:26px;border-radius:50%;background:rgba(245,158,11,0.14);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .about-feature .check svg{width:14px;height:14px;color:var(--accent);}
+
+  /* ---------- Services ---------- */
+  .services{padding:130px 0;background:var(--light);color:var(--ink);}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem);color:var(--ink);max-width:600px;}
+  .section-head p{color:var(--ink-muted);font-size:15.5px;max-width:380px;}
+  .services .eyebrow{color:var(--accent-dim);}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .service-card{
+    grid-column:span 1;
+    position:relative;border-radius:var(--radius);overflow:hidden;
+    background:#fff;
+    border:1px solid rgba(23,20,15,0.08);
+    box-shadow:0 1px 2px rgba(23,20,15,0.04);
+    transition:transform .35s ease, box-shadow .35s ease;
+    display:flex;flex-direction:column;
+  }
+  .service-card:nth-child(1),.service-card:nth-child(2){grid-column:span 1;}
+  .service-card:hover{transform:translateY(-8px);box-shadow:0 24px 46px -20px rgba(23,20,15,0.28);}
+  .service-media{aspect-ratio:16/11;overflow:hidden;position:relative;}
+  .service-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .service-card:hover .service-media img{transform:scale(1.09);}
+  .service-media::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg, rgba(17,15,10,0.55), transparent 55%);}
+  .service-icon{
+    position:absolute;bottom:14px;left:16px;z-index:2;
+    width:44px;height:44px;border-radius:10px;
+    background:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 18px -6px rgba(0,0,0,0.4);
+  }
+  .service-icon svg{width:22px;height:22px;color:#191305;}
+  .service-body{padding:26px 24px 28px;flex:1;display:flex;flex-direction:column;}
+  .service-body h3{font-size:18.5px;color:var(--ink);margin-bottom:10px;}
+  .service-body p{color:var(--ink-muted);font-size:14.5px;flex:1;margin-bottom:18px;}
+  .service-link{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-d);font-weight:700;font-size:12.5px;letter-spacing:0.05em;text-transform:uppercase;
+    color:var(--ink);
+  }
+  .service-link svg{width:15px;height:15px;transition:transform .25s ease;color:var(--accent-dim);}
+  .service-card:hover .service-link svg{transform:translateX(5px);}
+
+  /* ---------- Featured full width ---------- */
+  .featured{
+    min-height:80vh;position:relative;display:flex;align-items:center;overflow:hidden;
+  }
+  .featured-bg{position:absolute;inset:0;z-index:0;}
+  .featured-bg img{width:100%;height:100%;object-fit:cover;}
+  .featured-bg::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(100deg, rgba(9,9,9,0.94) 18%, rgba(9,9,9,0.62) 55%, rgba(9,9,9,0.3) 100%);
+  }
+  .featured-inner{position:relative;z-index:2;padding:110px 0;max-width:700px;}
+  .featured h2{font-size:clamp(2rem,4.4vw,3.6rem);margin-bottom:22px;}
+  .featured h2 .line{display:block;}
+  .featured h2 .line.acc{color:var(--accent);}
+  .featured p{color:var(--muted);font-size:16px;max-width:480px;margin-bottom:34px;}
+
+  /* ---------- Why choose ---------- */
+  .why{padding:130px 0;background:var(--bg-0);}
+  .why-head{max-width:640px;margin-bottom:60px;}
+  .why-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem);}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  .why-item{background:var(--bg-0);padding:38px 32px;transition:background .3s ease;}
+  .why-item:hover{background:var(--bg-1);}
+  .why-num{font-family:var(--font-d);font-weight:800;font-size:13px;color:var(--accent);letter-spacing:0.05em;margin-bottom:22px;}
+  .why-icon{width:42px;height:42px;margin-bottom:20px;color:var(--accent);}
+  .why-icon svg{width:100%;height:100%;}
+  .why-item h3{font-size:17px;margin-bottom:10px;}
+  .why-item p{color:var(--muted);font-size:14px;}
+
+  /* ---------- Gallery ---------- */
+  .gallery{padding:130px 0;background:var(--light);color:var(--ink);}
+  .gallery .eyebrow{color:var(--accent-dim);}
+  .gallery-head{max-width:640px;margin-bottom:50px;}
+  .gallery-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem);color:var(--ink);}
+  .gallery-note{color:var(--ink-muted);font-size:13.5px;margin-top:14px;max-width:560px;}
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:240px;gap:16px;
+  }
+  .gallery-item{
+    position:relative;overflow:hidden;border-radius:12px;cursor:pointer;
+    grid-column:auto !important;grid-row:auto !important;min-width:0;
+  }
+  .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .gallery-item:hover img{transform:scale(1.09);}
+  .gallery-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(0deg, rgba(10,10,10,0.82) 0%, rgba(10,10,10,0.05) 55%);
+    display:flex;align-items:flex-end;padding:18px;
+    opacity:0;transition:opacity .3s ease;
+  }
+  .gallery-item:hover .gallery-overlay{opacity:1;}
+  .gallery-overlay span{
+    font-family:var(--font-d);font-weight:700;font-size:12.5px;letter-spacing:0.06em;text-transform:uppercase;
+    color:#fff;display:flex;align-items:center;gap:8px;
+  }
+  .gallery-overlay svg{width:14px;height:14px;color:var(--accent);}
+
+  /* ---------- Process ---------- */
+  .process{padding:130px 0;background:var(--bg-0);}
+  .process-head{max-width:680px;margin-bottom:64px;}
+  .process-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem);}
+  .process-track{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:30px;position:relative;
+  }
+  .process-track::before{
+    content:'';position:absolute;top:23px;left:5%;right:5%;height:1px;
+    background:repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 18px);
+    z-index:0;
+  }
+  .process-step{position:relative;z-index:1;}
+  .process-dot{
+    width:46px;height:46px;border-radius:50%;
+    background:var(--bg-1);border:1.5px solid var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-d);font-weight:800;font-size:15px;color:var(--accent);
+    margin-bottom:24px;
+  }
+  .process-step h3{font-size:16px;margin-bottom:10px;letter-spacing:0.01em;}
+  .process-step p{color:var(--muted);font-size:14px;}
+
+  /* ---------- Reviews ---------- */
+  .reviews{padding:130px 0;background:var(--bg-1);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .reviews-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:54px;}
+  .reviews-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem);}
+  .reviews-rating{
+    display:flex;align-items:center;gap:16px;
+    background:var(--bg-2);border:1px solid var(--line);
+    padding:16px 22px;border-radius:12px;
+  }
+  .reviews-rating .num{font-family:var(--font-d);font-weight:800;font-size:28px;color:var(--accent);}
+  .reviews-rating .stars{display:flex;gap:2px;margin-bottom:4px;}
+  .reviews-rating .stars svg{width:14px;height:14px;color:var(--accent);}
+  .reviews-rating .sub{font-size:12px;color:var(--muted);}
+  .reviews-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;}
+  .review-card{
+    background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:34px 32px;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .review-card:hover{transform:translateY(-6px);border-color:rgba(245,158,11,0.35);}
+  .review-stars{display:flex;gap:3px;margin-bottom:18px;}
+  .review-stars svg{width:16px;height:16px;color:var(--accent);}
+  .review-card p{font-size:15.5px;color:var(--muted);margin-bottom:22px;font-style:italic;}
+  .review-author{display:flex;align-items:center;gap:12px;}
+  .review-avatar{
+    width:42px;height:42px;border-radius:50%;background:var(--bg-1);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-d);font-weight:700;font-size:15px;color:var(--accent);
+  }
+  .review-name{font-family:var(--font-d);font-weight:700;font-size:14.5px;}
+  .review-source{font-size:12px;color:var(--muted-dim);}
+  .reviews-cta{margin-top:44px;text-align:center;}
+
+  /* ---------- Service area ---------- */
+  .area{padding:130px 0;background:var(--bg-0);}
+  .area-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:70px;align-items:center;}
+  .area h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-bottom:20px;}
+  .area p{color:var(--muted);font-size:15.5px;max-width:480px;margin-bottom:30px;}
+  .area-tags{display:flex;flex-wrap:wrap;gap:10px;}
+  .area-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 18px;border-radius:30px;
+    border:1px solid var(--line);background:var(--bg-1);
+    font-family:var(--font-d);font-weight:600;font-size:13px;
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .area-tag.primary{border-color:var(--accent);background:rgba(245,158,11,0.1);color:var(--accent);}
+  .area-tag svg{width:13px;height:13px;color:var(--accent);}
+  .area-map{
+    position:relative;border-radius:var(--radius);overflow:hidden;
+    aspect-ratio:1/1;background:var(--bg-1);border:1px solid var(--line);
+  }
+  .area-map svg{width:100%;height:100%;}
+
+
+  /* ---------- Location Map ---------- */
+  .location-map-section{padding:130px 0;background:var(--bg-1);}
+  .location-map-head{display:flex;justify-content:space-between;align-items:flex-end;gap:50px;margin-bottom:45px;}
+  .location-map-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-top:4px;}
+  .location-map-head p{color:var(--muted);font-size:15.5px;line-height:1.8;max-width:500px;}
+  .location-map-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:#111;min-height:480px;box-shadow:0 25px 60px rgba(0,0,0,.25);}
+  .location-map-card iframe{display:block;width:100%;height:480px;border:0;filter:grayscale(100%) contrast(1.05);}
+  .location-map-overlay{position:absolute;left:25px;bottom:25px;z-index:2;max-width:350px;padding:22px 24px;background:rgba(13,13,13,.95);border:1px solid rgba(245,158,11,.35);border-radius:12px;box-shadow:0 15px 40px rgba(0,0,0,.4);}
+  .location-map-brand{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-family:var(--font-d);font-size:13px;font-weight:800;letter-spacing:.03em;}
+  .location-map-brand img{width:150px;height:auto;object-fit:contain;object-position:left center;}
+  .location-map-label{font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:7px;}
+  .location-map-overlay h3{font-size:20px;margin-bottom:7px;}
+  .location-map-overlay p{margin:0;color:#aaa;font-size:13px;line-height:1.6;}
+  .location-map-overlay a{display:inline-flex;margin-top:14px;color:var(--accent);font-family:var(--font-d);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+
+  /* ---------- Strong CTA ---------- */
+  .cta-strong{position:relative;overflow:hidden;padding:130px 0;}
+  .cta-bg{position:absolute;inset:0;z-index:0;}
+  .cta-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;}
+  .cta-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(9,9,9,0.9) 0%, rgba(9,9,9,0.85) 60%, rgba(9,9,9,0.96) 100%);}
+  .cta-inner{position:relative;z-index:2;text-align:center;max-width:720px;margin:0 auto;}
+  .cta-inner h2{font-size:clamp(2rem,4.6vw,3.4rem);margin-bottom:20px;}
+  .cta-inner p{color:var(--muted);font-size:16.5px;margin-bottom:38px;}
+  .cta-buttons{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:26px;}
+  .cta-phone{font-family:var(--font-d);font-weight:700;font-size:15px;color:var(--muted);}
+  .cta-phone a{color:var(--accent);}
+
+  /* ---------- Contact ---------- */
+  .contact{padding:130px 0;background:var(--light);color:var(--ink);}
+  .contact .eyebrow{color:var(--accent-dim);}
+  .contact-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:70px;}
+  .contact h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-bottom:22px;color:var(--ink);}
+  .contact-info-block{margin-bottom:26px;}
+  .contact-info-label{font-family:var(--font-d);font-weight:700;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:8px;}
+  .contact-info-value{font-family:var(--font-d);font-weight:700;font-size:17px;color:var(--ink);}
+  .contact-card{
+    background:#fff;border:1px solid rgba(23,20,15,0.08);border-radius:var(--radius);
+    padding:20px 24px;margin-top:34px;
+    box-shadow:0 1px 3px rgba(23,20,15,0.05);
+  }
+  .contact-card-row{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid rgba(23,20,15,0.07);}
+  .contact-card-row:last-child{border-bottom:none;}
+  .contact-card-row svg{width:18px;height:18px;color:var(--accent-dim);flex-shrink:0;}
+  .contact-card-row span{font-size:14.5px;color:var(--ink);font-weight:600;}
+
+  .form-card{
+    background:#fff;border-radius:var(--radius);padding:40px;
+    border:1px solid rgba(23,20,15,0.08);
+    box-shadow:0 10px 40px -22px rgba(23,20,15,0.2);
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+  .form-group{display:flex;flex-direction:column;gap:8px;}
+  .form-group.full{grid-column:1/-1;}
+  .form-group label{font-family:var(--font-d);font-weight:600;font-size:12.5px;color:var(--ink);}
+  .form-group label .req{color:var(--accent-dim);}
+  .form-group input, .form-group select, .form-group textarea{
+    padding:13px 15px;border-radius:8px;border:1.5px solid rgba(23,20,15,0.14);
+    font-size:14.5px;color:var(--ink);background:#fbfbfa;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus{
+    border-color:var(--accent);background:#fff;outline:none;
+  }
+  .form-group textarea{resize:vertical;min-height:110px;}
+  .form-card .btn{width:100%;margin-top:6px;}
+  .form-success{
+    display:none;text-align:center;padding:40px 10px;
+  }
+  .form-success.show{display:block;}
+  .form-success svg{width:50px;height:50px;color:#1a8a4a;margin-bottom:16px;}
+  .form-success h3{color:var(--ink);font-size:20px;margin-bottom:8px;}
+  .form-success p{color:var(--ink-muted);font-size:14.5px;}
+
+  /* ---------- Footer ---------- */
+  footer{background:#0a0a0a;padding:80px 0 0;border-top:1px solid var(--line);}
+  .footer-grid{
+    display:grid;grid-template-columns:1.4fr 0.8fr 0.8fr 1fr;gap:50px;
+    padding-bottom:60px;border-bottom:1px solid var(--line);
+  }
+  .footer-logo{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:800;font-size:18px;margin-bottom:18px;}
+  .footer-logo .logo-mark{width:34px;height:34px;}
+  .footer-desc{color:var(--muted);font-size:14px;max-width:300px;margin-bottom:20px;}
+  .footer-col h4{font-family:var(--font-d);font-weight:700;font-size:12.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--white);margin-bottom:20px;}
+  .footer-col ul{display:flex;flex-direction:column;gap:12px;}
+  .footer-col a{color:var(--muted);font-size:14px;transition:color .2s ease;}
+  .footer-col a:hover{color:var(--accent);}
+  .footer-contact-item{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin-bottom:12px;}
+  .footer-contact-item svg{width:15px;height:15px;color:var(--accent);flex-shrink:0;}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    padding:26px 0;
+  }
+  .footer-bottom p{font-size:13px;color:var(--muted-dim);}
+  .footer-legal{display:flex;gap:24px;}
+  .footer-legal a{font-size:13px;color:var(--muted-dim);}
+  .footer-legal a:hover{color:var(--accent);}
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  .reveal-stagger.visible .stagger-child{opacity:1;transform:translateY(0);}
+  .stagger-child{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease;}
+  .stagger-child:nth-child(1){transition-delay:.02s;}
+  .stagger-child:nth-child(2){transition-delay:.09s;}
+  .stagger-child:nth-child(3){transition-delay:.16s;}
+  .stagger-child:nth-child(4){transition-delay:.23s;}
+  .stagger-child:nth-child(5){transition-delay:.3s;}
+  .stagger-child:nth-child(6){transition-delay:.37s;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1080px){
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .process-track{grid-template-columns:repeat(2,1fr);row-gap:40px;}
+    .process-track::before{display:none;}
+  }
+  @media (max-width:960px){
+    .nav-links,.nav-phone,.nav-quote-btn{display:none;}
+    .hamburger{display:flex;}
+    .about-grid,.contact-grid,.area-grid{grid-template-columns:1fr;gap:40px;}
+    .about-img{order:-1;aspect-ratio:16/10;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);row-gap:26px;}
+    .stat-item:nth-child(3){border-left:none;}
+    .reviews-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px;gap:12px;}
+    .gallery-item:nth-child(n){grid-column:auto !important;grid-row:auto !important;}
+    .mobile-cta-bar{display:flex;}
+    body{padding-bottom:70px;}
+  }
+  @media (max-width:640px){
+    .logo{width:155px;height:60px;}
+    .brand-logo{height:60px;}
+    .container{padding:0 18px;}
+    .services-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:34px;}
+    .process-track{grid-template-columns:1fr;gap:34px;}
+    .hero{padding-top:100px;align-items:flex-end;}
+    .hero-inner{padding-bottom:70px;}
+    .hero-buttons{flex-direction:column;}
+    .hero-buttons .btn{width:100%;}
+    .section-head{flex-direction:column;align-items:flex-start;}
+    .reviews-head{flex-direction:column;align-items:flex-start;}
+    .about,.services,.featured-inner,.why,.gallery,.process,.reviews,.area,.cta-strong,.contact{padding-top:90px;padding-bottom:90px;}
+    .form-card{padding:26px;}
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+  }
+
+  @media (max-width:640px){
+    .location-map-section{padding:90px 0;}
+    .location-map-head{display:block;margin-bottom:28px;}
+    .location-map-head h2{font-size:2rem;}
+    .location-map-head p{margin-top:16px;font-size:14px;}
+    .location-map-card{min-height:400px;border-radius:14px;}
+    .location-map-card iframe{height:400px;}
+    .location-map-overlay{left:15px;right:15px;bottom:15px;max-width:none;padding:17px 18px;}
+    .location-map-brand img{width:135px;}
+    .location-map-overlay h3{font-size:17px;}
+  }
+
+  @media (max-width:400px){
+    .logo{width:140px;height:55px;}
+    .brand-logo{height:55px;}
+    .nav-inner{gap:12px;}
+  }
+
+  @media (max-width: 640px){
+  .about-tag{
+    display:none;
+  }
+}
+
+  /* =========================================================
+     INDOZ — WHITE / LIGHT THEME OVERRIDE
+     Hero, Featured and Strong CTA keep their image/dark overlays.
+     All main content sections + navigation use a clean white theme.
+     ========================================================= */
+
+  /* ---------- Global light theme ---------- */
+  body{
+    background:#ffffff;
+    color:#17140f;
+  }
+
+  /* ---------- Navbar ---------- */
+  .navbar{
+    background:rgba(255,255,255,0.97);
+    border-bottom:1px solid rgba(23,20,15,0.08);
+    box-shadow:0 4px 20px rgba(23,20,15,0.06);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+  }
+
+  .navbar.scrolled{
+    background:rgba(255,255,255,0.99);
+    border-bottom-color:rgba(23,20,15,0.10);
+    box-shadow:0 8px 25px rgba(23,20,15,0.08);
+  }
+
+  .logo{
+    background:transparent;
+  }
+
+  .nav-links a{
+    color:#30343b;
+  }
+
+  .nav-links a:hover{
+    color:#111827;
+  }
+
+  .nav-phone{
+    color:#172033;
+  }
+
+  .hamburger{
+    background:#f1f2f4;
+  }
+
+  .hamburger span{
+    background:#172033;
+  }
+
+  /* ---------- Mobile menu ---------- */
+  .mobile-menu{
+    background:rgba(255,255,255,0.99);
+    color:#17140f;
+  }
+
+  .mobile-menu a{
+    color:#17140f;
+  }
+
+  .mobile-menu-close{
+    background:#f1f2f4;
+    color:#17140f;
+  }
+
+  .mobile-menu-close:hover{
+    background:#e5e7eb;
+  }
+
+  /* ---------- Hero stays dark ---------- */
+  .hero-bg::after{
+    background:
+      linear-gradient(90deg, rgba(10,10,10,0.88) 4%, rgba(10,10,10,0.60) 32%, rgba(10,10,10,0.24) 62%, rgba(10,10,10,0.16) 100%),
+      linear-gradient(0deg, rgba(10,10,10,0.72) 0%, rgba(10,10,10,0.02) 42%);
+  }
+
+  /* ---------- Mobile CTA ---------- */
+  .mobile-cta-bar{
+    background:rgba(255,255,255,0.98);
+    border-top:1px solid rgba(23,20,15,0.10);
+    box-shadow:0 -8px 25px rgba(23,20,15,0.08);
+  }
+
+  .mobile-cta-bar a.call{
+    background:#f3f4f6;
+    color:#17140f;
+    border-color:rgba(23,20,15,0.10);
+  }
+
+  /* ---------- Stats ---------- */
+  .stats-strip{
+    background:#ffffff;
+    border-top:1px solid rgba(23,20,15,0.08);
+    border-bottom:1px solid rgba(23,20,15,0.08);
+  }
+
+  .stat-item{
+    border-left-color:rgba(23,20,15,0.10);
+  }
+
+  .stat-label{
+    color:#666b73;
+  }
+
+  /* ---------- About ---------- */
+  .about{
+    background:#ffffff;
+    color:#17140f;
+  }
+
+  .about h2{
+    color:#17140f;
+  }
+
+  .about p{
+    color:#5a564d;
+  }
+
+  .about-feature{
+    color:#17140f;
+  }
+
+  .about-tag{
+    background:rgba(255,255,255,0.94);
+    color:#17140f;
+    border-color:rgba(23,20,15,0.10);
+    box-shadow:0 8px 25px rgba(0,0,0,0.10);
+  }
+
+  .about .btn-outline{
+    color:#17140f;
+    border-color:rgba(23,20,15,0.30);
+  }
+
+  .about .btn-outline:hover{
+    color:#17140f;
+    border-color:#17140f;
+  }
+
+  /* ---------- Services ---------- */
+  .services{
+    background:#f7f7f5;
+  }
+
+  /* ---------- Why ---------- */
+  .why{
+    background:#ffffff;
+    color:#17140f;
+  }
+
+  .why-grid{
+    background:rgba(23,20,15,0.10);
+    border-color:rgba(23,20,15,0.10);
+  }
+
+  .why-item{
+    background:#ffffff;
+  }
+
+  .why-item:hover{
+    background:#f7f7f5;
+  }
+
+  .why-item h3{
+    color:#17140f;
+  }
+
+  .why-item p{
+    color:#5f6368;
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery{
+    background:#f7f7f5;
+    color:#17140f;
+  }
+
+  .gallery h2{
+    color:#17140f;
+  }
+
+  .gallery-note{
+    color:#5a564d;
+  }
+
+  /* ---------- Process ---------- */
+  .process{
+    background:#ffffff;
+    color:#17140f;
+  }
+
+  .process h2,
+  .process h3{
+    color:#17140f;
+  }
+
+  .process p{
+    color:#5f6368;
+  }
+
+  .process-track::before{
+    background:rgba(23,20,15,0.12);
+  }
+
+  .process-dot{
+    background:#ffffff;
+    color:#17140f;
+    border-color:var(--accent);
+  }
+
+  /* ---------- Reviews ---------- */
+  .reviews{
+    background:#f7f7f5;
+    color:#17140f;
+  }
+
+  .reviews h2{
+    color:#17140f;
+  }
+
+  .reviews-rating .sub{
+    color:#666b73;
+  }
+
+  .review-card{
+    background:#ffffff;
+    border-color:rgba(23,20,15,0.08);
+    box-shadow:0 10px 35px rgba(23,20,15,0.06);
+  }
+
+  .review-card p{
+    color:#4f5359;
+  }
+
+  .review-name{
+    color:#17140f;
+  }
+
+  .review-source{
+    color:#777b82;
+  }
+
+  .reviews .btn-outline{
+    color:#17140f;
+    border-color:rgba(23,20,15,0.28);
+  }
+
+  .reviews .btn-outline:hover{
+    color:#17140f;
+    border-color:#17140f;
+  }
+
+  /* ---------- Service area ---------- */
+  .area{
+    background:#ffffff;
+    color:#17140f;
+  }
+
+  .area h2{
+    color:#17140f;
+  }
+
+  .area p{
+    color:#5a564d;
+  }
+
+  .area-tag{
+    background:#f7f7f5;
+    color:#33373d;
+    border-color:rgba(23,20,15,0.10);
+  }
+
+  .area-tag.primary{
+    background:rgba(245,158,11,0.12);
+    color:#8a5a00;
+    border-color:rgba(245,158,11,0.30);
+  }
+
+  .area-map{
+    background:#f4f4f2;
+    border-color:rgba(23,20,15,0.10);
+  }
+
+  .area-map svg rect:first-child{
+    fill:#f4f4f2 !important;
+  }
+
+  .area-map svg g{
+    stroke:#d9d9d5 !important;
+  }
+
+  .area-map svg text{
+    fill:#34383e !important;
+  }
+
+  /* ---------- Location map ---------- */
+  .location-map-section{
+    background:#f7f7f5;
+    color:#17140f;
+  }
+
+  .location-map-head h2{
+    color:#17140f;
+  }
+
+  /* Keep map card functional, but make its border/shadow lighter */
+  .location-map-card{
+    border-color:rgba(23,20,15,0.10);
+    box-shadow:0 15px 40px rgba(23,20,15,0.10);
+  }
+
+  .location-map-overlay{
+    background:rgba(255,255,255,0.96);
+    color:#17140f;
+    border-color:rgba(245,158,11,0.45);
+    box-shadow:0 15px 40px rgba(23,20,15,0.14);
+  }
+
+  .location-map-overlay h3{
+    color:#17140f;
+  }
+
+  .location-map-overlay p{
+    color:#5a564d;
+  }
+
+  /* ---------- Strong CTA remains dark/image based ---------- */
+  .cta-strong{
+    color:#ffffff;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact{
+    background:#ffffff;
+    color:#17140f;
+  }
+
+  /* ---------- Footer: white ---------- */
+  footer{
+    background:#f5f5f3;
+    color:#17140f;
+    border-top:1px solid rgba(23,20,15,0.10);
+  }
+
+  .footer-grid{
+    border-bottom-color:rgba(23,20,15,0.10);
+  }
+
+  .footer-logo{
+    color:#17140f;
+  }
+  .footer-brand-logo{
+    display:block;
+    width:210px;
+    max-width:100%;
+    height:auto;
+    object-fit:contain;
+  }
+
+
+  .footer-desc{
+    color:#5f6368;
+  }
+
+  .footer-col h4{
+    color:#17140f;
+  }
+
+  .footer-col a{
+    color:#666b73;
+  }
+
+  .footer-col a:hover{
+    color:var(--accent-dim);
+  }
+
+  .footer-contact-item{
+    color:#666b73;
+  }
+
+  .footer-bottom p,
+  .footer-legal a{
+    color:#777b82;
+  }
+
+  .footer-legal a:hover{
+    color:var(--accent-dim);
+  }
+
+  .grade-line span{
+    border-left-color:#c9c4b7;
+  }
+
+  .grade-line span:nth-child(5n){
+    border-left-color:var(--accent-dim);
+  }
+
+  /* ---------- Responsive light-theme adjustments ---------- */
+  @media (max-width:960px){
+    .navbar.menu-open{
+      background:#ffffff;
+    }
+
+    .navbar.menu-open .hamburger{
+      background:#f1f2f4;
+    }
+  }
+
+  @media (max-width:640px){
+    .mobile-cta-bar{
+      padding:10px 12px;
+    }
+  }
+
+
+  @media (max-width:640px){
+    .footer-brand-logo{width:185px;}
+  }
+
+/* ===== Polish & responsive upgrade ===== */
+h1{font-size:clamp(2.3rem,6.2vw,4.6rem);}
+h2{font-size:clamp(1.8rem,4vw,3rem);}
+.container{padding-left:clamp(16px,4vw,32px);padding-right:clamp(16px,4vw,32px);}
+.hero-content .lead{font-size:clamp(1rem,1.6vw,1.2rem);}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:14px;}
+.service-card,.why-item,.review-card,.gallery-item{transition:transform .35s ease,box-shadow .35s ease;}
+.service-card:hover,.review-card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(0,0,0,.45);}
+.service-media img,.gallery-item img{transition:transform .6s ease;}
+.service-card:hover .service-media img,.gallery-item:hover img{transform:scale(1.06);}
+.service-media,.gallery-item{overflow:hidden;}
+.form-group input,.form-group select,.form-group textarea{font-size:16px;min-height:48px;}
+.btn,.nav-links a,.hamburger{min-height:44px;}
+iframe{width:100%;max-width:100%;border:0;}
+@media (max-width:960px){
+    .nav-phone{display:none;}
+  .hero-bg img{object-position:60% center;}
+}
+@media (max-width:640px){
+  .hero-buttons .btn{width:100%;}
+  .section-head{flex-direction:column;align-items:flex-start;gap:12px;}
+  .location-map-card iframe{min-height:320px;}
+  .footer-bottom{flex-direction:column;gap:10px;text-align:center;}
+  .mobile-cta-bar{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));}
+  body{padding-bottom:70px;}
+}
+@media (max-width:380px){
+  .btn{padding:14px 18px;font-size:12px;}
+  .brand-logo{height:56px;}
+  .logo{width:160px;height:56px;}
+}
+
+/* ===== Mobile responsive v2 ===== */
+.hero-bg,.about-img,.service-media,.gallery-item,.featured-bg,.cta-bg{background:#1c1c1c;}
+.hero-bg img,.featured-bg img,.cta-bg img{width:100%;height:100%;object-fit:cover;}
+.service-media img,.gallery-item img,.about-img img{width:100%;height:100%;object-fit:cover;}
+@media (max-width:960px){
+  .navbar{padding:10px 0;}
+  .logo{width:150px;height:54px;}
+  .brand-logo{height:54px;}
+  .nav-cta .nav-quote-btn{display:none;}
+  .hero{min-height:auto;padding:110px 0 70px;}
+  .hero-content{max-width:100%;}
+  .scroll-cue{display:none;}
+  .about-img img{aspect-ratio:4/3;}
+  .section-head,.gallery-head,.process-head,.why-head,.reviews-head{text-align:left;}
+  .reviews-head{flex-direction:column;align-items:flex-start;gap:20px;}
+  .location-map-card iframe{height:380px;}
+  .location-map-overlay{position:static;width:100%;max-width:none;margin-top:14px;border-radius:12px;}
+}
+@media (max-width:640px){
+  section{scroll-margin-top:70px;}
+  .services-grid{gap:18px;}
+  .service-media{aspect-ratio:16/10;}
+  .service-media img{height:100%;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:120px;gap:10px;}
+  .gallery-item:nth-child(n){grid-column:auto;grid-row:auto;}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:18px;}
+  .cta-buttons{flex-direction:column;width:100%;}
+  .cta-buttons .btn{width:100%;}
+  .form-row{grid-template-columns:1fr;gap:14px;}
+  .form-card{padding:22px 18px;}
+  .contact-card{padding:18px;}
+  .area-tags{gap:8px;}
+  .area-map{display:none;}
+  .mobile-menu a{font-size:1.4rem;}
+  .area-tag{font-size:12px;padding:8px 12px;}
+}
+
+  /* ---------- Hero engineer contacts ---------- */
+  .hero-people{
+    display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 28px;
+  }
+  .hero-person{
+    display:flex;align-items:center;gap:11px;
+    padding:11px 15px;border:1px solid rgba(255,255,255,.22);
+    border-radius:10px;background:rgba(10,18,30,.58);
+    backdrop-filter:blur(8px);min-width:210px;
+  }
+  .hero-person-icon{
+    width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+    border-radius:50%;background:var(--accent);color:#17140f;flex-shrink:0;
+  }
+  .hero-person-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2}
+  .hero-person strong{display:block;font:700 14px var(--font-d);color:#fff}
+  .hero-person small{display:block;color:rgba(255,255,255,.78);font-size:11px;letter-spacing:.02em}
+  .hero-person a{display:block;color:#fff;font-size:12px;font-weight:700}
+  /* ---------- Refined contact layout ---------- */
+  .contact{background:#f7f8fa !important;padding:105px 0}
+  .contact-grid{grid-template-columns:.92fr 1.08fr;gap:54px;align-items:start}
+  .contact-intro{max-width:560px}
+  .contact-intro > p{color:#626b78;font-size:15px;line-height:1.8;margin:0 0 26px}
+  .contact-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}
+  .contact-fact{
+    background:#fff;border:1px solid #e8ebef;border-radius:12px;padding:17px 18px;
+  }
+  .contact-fact-label{font:700 10px var(--font-d);letter-spacing:.13em;text-transform:uppercase;color:#7b8491;margin-bottom:7px}
+  .contact-fact-value{font:700 13px var(--font-d);line-height:1.55;color:#202938}
+  .contact-people{display:grid;grid-template-columns:1fr;gap:13px;margin-top:22px}
+  .contact-person-card{
+    display:flex;align-items:center;gap:15px;background:#fff;border:1px solid #e6e9ee;
+    border-radius:14px;padding:18px 19px;box-shadow:0 7px 22px rgba(24,39,58,.045)
+  }
+  .contact-person-avatar{
+    width:48px;height:48px;border-radius:12px;background:#fff2d9;color:#bd7900;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0
+  }
+  .contact-person-avatar svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8}
+  .contact-person-details{flex:1;min-width:0}
+  .contact-person-details strong{display:block;font:700 15px var(--font-d);color:#182333}
+  .contact-person-details small{display:block;color:#727b88;font-size:12px;margin:2px 0 7px}
+  .contact-person-number{font-weight:700;font-size:14px;color:#182333}
+  .contact-person-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .contact-person-actions a{
+    display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:8px;
+    font:700 11px var(--font-d);background:#fff4df;color:#8c5a00
+  }
+  .contact-person-actions a.wa{background:#e8f9ef;color:#168447}
+  .contact-person-actions svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+  .contact-form-heading{margin-bottom:24px}
+  .contact-form-heading h3{font:800 22px var(--font-d);color:#192333;margin-bottom:8px}
+  .contact-form-heading p{font-size:14px;color:#707987}
+  .form-card{border:1px solid #e6e9ee;box-shadow:0 16px 42px rgba(24,39,58,.07)}
+  @media(max-width:960px){
+    .contact-grid{grid-template-columns:1fr;gap:34px}
+    .hero-people{gap:9px}
+  }
+  @media(max-width:640px){
+    .contact{padding:76px 0}
+    .contact-facts{grid-template-columns:1fr}
+    .contact-person-card{align-items:flex-start;padding:15px}
+    .hero-person{width:100%;max-width:320px}
+  }
+
+
+  .hero-speciality{
+    display:inline-flex;align-items:center;gap:9px;margin:0 0 15px;
+    padding:9px 14px;border:1px solid rgba(245,158,11,.65);border-radius:6px;
+    background:rgba(245,158,11,.16);color:#ffc04d;font:800 11px var(--font-d);
+    letter-spacing:.13em;text-transform:uppercase;
+  }
+  .hero-speciality:before{content:'';width:7px;height:7px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.16)}
+
+
+  .services-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+  @media(max-width:960px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:640px){.services-grid{grid-template-columns:1fr}}
+
+
+  /* ---------- INDOZ branded loading screen ---------- */
+  #site-loader{
+    position:fixed;inset:0;z-index:99999;
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:22px;
+    background:#0d0d0d;
+    opacity:1;visibility:visible;
+    transition:opacity .65s ease,visibility .65s ease;
+  }
+  #site-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+  #site-loader .loader-logo{
+    width:min(230px,62vw);height:auto;max-height:150px;
+    object-fit:contain;
+    animation:loaderLogoIn .9s ease both,loaderLogoPulse 1.8s ease-in-out .9s infinite;
+  }
+#site-loader {
+    background: #ffffff;
+}
+
+#site-loader .loader-line{
+    width:150px;height:3px;border-radius:10px;overflow:hidden;
+    background:rgba(0,0,0,.10);
+}
+
+#site-loader .loader-line::after{
+    content:'';display:block;width:45%;height:100%;border-radius:10px;
+    background:#f59e0b;
+    animation:loaderProgress 1.2s ease-in-out infinite;
+}
+  @keyframes loaderLogoIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes loaderLogoPulse{0%,100%{filter:drop-shadow(0 0 0 rgba(245,158,11,0))}50%{filter:drop-shadow(0 0 16px rgba(245,158,11,.3))}}
+  @keyframes loaderProgress{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
+  @media(prefers-reduced-motion:reduce){#site-loader .loader-logo,#site-loader .loader-line::after{animation:none}}
+
+
+  .pj-boxes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:40px;}
+  .pj-box{display:block;padding:34px 30px;border-radius:12px;background:var(--ink);color:#fff;border-bottom:5px solid var(--accent);transition:transform .25s ease;}
+  .pj-box:hover{transform:translateY(-4px);}
+  .pj-box h3{font-size:1.5rem;margin-bottom:8px;}
+  .pj-box p{color:var(--muted);font-size:14.5px;}
+  .pj-box span{display:inline-block;margin-top:18px;color:var(--accent);font-weight:700;}
+  @media(max-width:640px){.pj-boxes{grid-template-columns:1fr;}}
+</style>
+<style>
+.pj-boxes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pj-boxes .pj-box{position:relative;display:block;height:420px;padding:0;margin:0;border:0;border-radius:var(--radius);overflow:hidden;background:#1c1c1c;color:#fff}
+.pj-box>img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.pj-box:hover>img,.pj-box:focus-visible>img{transform:scale(1.06)}
+.pj-boxes .pj-info{position:absolute;inset:auto 0 0;padding:80px 28px 28px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.pj-boxes .pj-info h3{color:#fff;font-size:26px;margin-bottom:8px}
+.pj-boxes .pj-info p{color:#ddd;margin-bottom:16px}
+.pj-boxes .pj-info span{display:inline-block;background:var(--accent);color:#111;font-weight:700;font-size:14px;padding:10px 20px;border-radius:8px}
+@media(max-width:760px){.pj-boxes{grid-template-columns:1fr}.pj-boxes .pj-box{height:320px}}
+</style>
+<style>
+@media(max-width:640px){
+  .contact *{min-width:0;overflow-wrap:anywhere}
+  .contact [class*="grid"],.contact [class*="wrap"],.contact-people{grid-template-columns:minmax(0,1fr)}
+  .contact-person-actions{flex-wrap:wrap}
+}
+</style>
+<style>.featured h2{color:#fff}</style>
+</head>
+<body>
+
+  <!-- INDOZ logo intro: shown before the website becomes visible -->
+<div id="site-loader" role="status" aria-label="Loading INDOZ GROUP website">
+  <img src="assets/images/logo1.png" alt="INDOZ GROUP" class="loader-logo">
+  <div class="loader-line" aria-hidden="true"></div>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="logo" aria-label="INDOZ Home">
+      <img src="assets/images/logo1.png" alt="INDOZ GROUP – Civil, Excavation, Demolition" class="brand-logo">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:+919815936057" class="nav-phone">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 15C17.8 15.4 19.2 15.6 20.6 15.6C21.1 15.6 21.5 16 21.5 16.5V20.5C21.5 21 21.1 21.4 20.6 21.4C10.9 21.4 3 13.5 3 3.8C3 3.3 3.4 2.9 3.9 2.9H7.9C8.4 2.9 8.8 3.3 8.8 3.8C8.8 5.2 9 6.6 9.4 7.9C9.5 8.3 9.4 8.7 9.2 9L6.6 10.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        +91 98159 36057
+      </a>
+      <a href="#contact" class="btn btn-primary btn-sm nav-quote-btn">Get a Free Quote</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+
+      <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+    &times;
+  </button>
+
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#projects">Projects</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#location">Location</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="assets/images/hero-bg.jpg" alt="Excavator on a civil and demolition site">
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <div class="hero-label">INDOZ GROUP &nbsp;|&nbsp; Civil &bull; Bridge &bull; Infrastructure Works</div>
+      <div class="hero-speciality">SPECIALISED IN PSC GIRDER WORK</div>
+      <h1>Building a<br><em>Stronger Tomorrow.</em></h1>
+      <p class="lead">Specialists in PSC girder work, post-tension girders, stressing and grouting, bridge structures, road works, drainage, demolition and earthworks. Quality work, on time, at competitive rates.</p>
+      <div class="hero-people" aria-label="Contact our civil engineers">
+        <div class="hero-person">
+          <span class="hero-person-icon"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+          <span><strong>Varinder</strong><small>Civil Engineer</small><a href="tel:+919815936057">+91 98159 36057</a></span>
+        </div>
+        <div class="hero-person">
+          <span class="hero-person-icon"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+          <span><strong>Gurpiar</strong><small>Civil Engineer</small><a href="tel:+61491753347">+61 491 753 347</a></span>
+        </div>
+      </div>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
+        <a href="tel:+919815936057" class="btn btn-outline">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 15C17.8 15.4 19.2 15.6 20.6 15.6C21.1 15.6 21.5 16 21.5 16.5V20.5C21.5 21 21.1 21.4 20.6 21.4C10.9 21.4 3 13.5 3 3.8C3 3.3 3.4 2.9 3.9 2.9H7.9C8.4 2.9 8.8 3.3 8.8 3.8C8.8 5.2 9 6.6 9.4 7.9C9.5 8.3 9.4 8.7 9.2 9L6.6 10.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Call +91 98159 36057
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="hero-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" opacity="0.4"/></svg>
+        </div>
+        <div class="hero-trust-text"><strong>4.2 Google Rating</strong> &nbsp;&middot;&nbsp; 5 Customer Reviews</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll to explore</span><span class="dot"></span></div>
+</section>
+
+<!-- ============ MOBILE FLOATING CTA ============ -->
+<div class="mobile-cta-bar">
+  <a href="tel:+919815936057" class="call">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 15C17.8 15.4 19.2 15.6 20.6 15.6C21.1 15.6 21.5 16 21.5 16.5V20.5C21.5 21 21.1 21.4 20.6 21.4C10.9 21.4 3 13.5 3 3.8C3 3.3 3.4 2.9 3.9 2.9H7.9C8.4 2.9 8.8 3.3 8.8 3.8C8.8 5.2 9 6.6 9.4 7.9C9.5 8.3 9.4 8.7 9.2 9L6.6 10.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Call Now
+  </a>
+  <a href="#contact" class="quote">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    Get a Quote
+  </a>
+</div>
+
+<!-- ============ DESKTOP FLOATING CONTACT BUTTONS ============ -->
+<div class="desktop-float-contact" aria-label="Quick contact">
+  <a class="phone" href="tel:+919815936057" aria-label="Call INDOZ at +91 98159 36057" title="Call +91 98159 36057">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.62a2 2 0 0 1-.45 2.11L8 9.74a16 16 0 0 0 6 6l1.29-1.29a2 2 0 0 1 2.11-.45c.84.3 1.72.51 2.62.63A2 2 0 0 1 22 16.92Z"/></svg>
+  </a>
+  <a class="whatsapp" href="https://wa.me/919815936057" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp INDOZ at +91 98159 36057" title="WhatsApp +91 98159 36057">
+    <svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3C8.85 3 3.02 8.78 3.02 15.9c0 2.28.61 4.5 1.77 6.45L3 29l6.83-1.78a13.1 13.1 0 0 0 6.18 1.56h.01C23.18 28.78 29 23 29 15.88 29 12.43 27.65 9.2 25.2 6.77A12.98 12.98 0 0 0 16.02 3Zm0 23.55c-1.92 0-3.8-.51-5.43-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.68 10.68 0 0 1-1.64-5.66c0-5.88 4.81-10.66 10.72-10.66 2.86 0 5.55 1.11 7.57 3.12a10.58 10.58 0 0 1 3.13 7.53c0 5.88-4.81 10.66-10.72 10.66Zm5.88-7.98c-.32-.16-1.9-.93-2.2-1.03-.3-.11-.51-.16-.73.16-.21.32-.84 1.03-1.03 1.24-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.59-.96-.85-1.61-1.9-1.8-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.67s1.16 3.1 1.32 3.31c.16.21 2.28 3.47 5.52 4.86.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37Z"/></svg>
+  </a>
+</div>
+
+<!-- ============ STATS STRIP ============ -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="stats-grid reveal-stagger reveal">
+      <div class="stat-item stagger-child">
+        <div class="stat-num">4.2<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg></div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div class="stat-item stagger-child">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Customer Reviews</div>
+      </div>
+      <div class="stat-item stagger-child">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Professional Service</div>
+      </div>
+      <div class="stat-item stagger-child">
+        <div class="stat-num">Local</div>
+        <div class="stat-label">Punjab Service</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-img reveal">
+      <img src="assets/images/about-main.jpg" alt="Excavator working on a civil project site">
+      <div class="about-tag">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 20L9 8L13 15L16 10L21 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        On-site &amp; ready to work
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">About Indoz</div>
+      <h2>Specialists in <span class="hl">PSC Girder &amp; Infrastructure Works.</span></h2>
+      <p>INDOZ GROUP undertakes specialised PSC girder and infrastructure works, including post-tension girders, stressing and grouting, and bridge construction activities.</p>
+      <p>Our work also covers road marking and signage, drain works, pile caps, pier caps, deck slabs, friction slab casting and erection, demolition, stormwater and drainage, and earthworks. We focus on quality execution, timely delivery and competitive rates.</p>
+      <div class="about-features">
+        <div class="about-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quality Work</div>
+        <div class="about-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>On Time</div>
+        <div class="about-feature"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Competitive Rates</div>
+      </div>
+      <a href="#services" class="btn btn-outline">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">What We Do</div>
+        <h2>Our civil, excavation &amp; demolition services</h2>
+      </div>
+      <p>Practical solutions for civil, commercial and infrastructure projects.</p>
+    </div>
+
+    <div class="services-grid reveal-stagger reveal">
+      <div class="service-card stagger-child">
+        <div class="service-media"><img src="assets/images/service-psc-girder.jpg" alt="Prestressed concrete PSC girder bridge work"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 18H21M5 18V10H19V18M8 10V6H16V10M2 6H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="service-body"><h3>PSC Girder Work</h3><p>Specialised prestressed concrete (PSC) girder works for bridge and infrastructure projects.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="service-card stagger-child">
+        <div class="service-media"><img src="assets/images/service-post-tension.jpg" alt="Post tension concrete girder construction"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19H20M6 19V8H18V19M9 8V5H15V8M3 5H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+        <div class="service-body"><h3>Post-Tension Girder</h3><p>Post-tension girder construction and related bridge structural works.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="service-card stagger-child">
+        <div class="service-media"><img src="assets/images/service-stressing-grouting.jpg" alt="Post tension girder stressing and grouting operation"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3V21M5 8H19M5 16H19M8 5L5 8L8 11M16 13L19 16L16 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="service-body"><h3>Stressing &amp; Grouting Work</h3><p>Stressing and grouting activities for post-tensioned concrete girder and bridge works.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="service-card stagger-child">
+        <div class="service-media"><img src="assets/images/service-road-marking.jpg" alt="Highway road marking and road signage installation"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3L21 20H3L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9V14M12 17V17.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+        <div class="service-body"><h3>Road Marking &amp; Signage</h3><p>Road marking and signage works to support clear guidance and safer road movement.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="service-card stagger-child">
+        <div class="service-media"><img src="assets/images/service-drain-work.jpg" alt="Civil drain construction work"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 8H21M5 8V19H19V8M8 12H16M8 16H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+        <div class="service-body"><h3>Drain Work</h3><p>Drain construction and associated civil works for infrastructure and road projects.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="service-card stagger-child">
+        <div class="service-media"><img src="assets/images/service-pile-cap.jpg" alt="Bridge pile cap pier cap and deck slab construction"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 8H21M5 8V20M19 8V20M8 8V5H16V8M3 20H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+        <div class="service-body"><h3>Pile Cap, Pier Cap &amp; Deck Slab</h3><p>Reinforced concrete substructure and superstructure works, including pile caps, pier caps and deck slabs.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="service-card stagger-child">
+        <div class="service-media"><img src="assets/images/service-demolition.jpg" alt="Structure demolition with heavy construction equipment"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20L9 4H15L20 20M6.5 14H17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="service-body"><h3>Demolition Work</h3><p>Structure demolition and associated site clearance works for civil and infrastructure projects.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="service-card stagger-child">
+        <div class="service-media"><img src="assets/images/service-stormwater.jpg" alt="Stormwater drainage pipeline and infrastructure"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3C13 6 15 7.5 18 8C15 8.5 13 10 12 13C11 10 9 8.5 6 8C9 7.5 11 6 12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="M5 21C5 18 7 16 9 16M19 21C19 18 17 16 15 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div></div>
+        <div class="service-body"><h3>Stormwater &amp; Drainage</h3><p>Stormwater management, drainage pipelines and related site infrastructure works.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="service-card stagger-child">
+        <div class="service-media"><img src="assets/images/service-earthwork.jpg" alt="Earthmoving and site preparation with excavator"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 20L9 8L13 15L16 10L21 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="service-body"><h3>Earthwork</h3><p>Earthmoving, site preparation, cutting, filling, levelling and grading for infrastructure works.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+
+      <div class="service-card stagger-child">
+        <div class="service-media"><img src="assets/images/service-friction-slab.jpg" alt="Friction slab casting and erection on bridge project"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19H20M6 19V10H18V19M9 10V6H15V10M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="service-body"><h3>Friction Slab Casting &amp; Erection</h3><p>Friction slab casting and erection activities as part of bridge and infrastructure construction.</p><a href="#contact" class="service-link">Enquire Now <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED FULL WIDTH ============ -->
+<section class="featured">
+  <div class="featured-bg">
+    <img src="assets/images/featured-bg.jpg" alt="Excavators working on a large civil site">
+  </div>
+  <div class="container">
+    <div class="featured-inner reveal">
+      <div class="eyebrow">Specialised Infrastructure Capability</div>
+      <h2><span class="line">PSC girders.</span><span class="line">Bridge structures.</span><span class="line acc">Built with precision.</span></h2>
+      <p>From PSC and post-tension girders to stressing, grouting, deck slabs, friction slabs and supporting civil works, INDOZ GROUP is ready to discuss your infrastructure requirements.</p>
+      <a href="#contact" class="btn btn-primary">Request a Quote
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE ============ -->
+<section class="why">
+  <div class="container">
+    <div class="why-head reveal">
+      <div class="eyebrow">Why Indoz</div>
+      <h2>Built on reliable work.</h2>
+    </div>
+    <div class="why-grid reveal-stagger reveal">
+      <div class="why-item stagger-child">
+        <div class="why-num">01</div>
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>On Time</h3>
+        <p>Projects delivered on schedule, with clear communication from start to finish.</p>
+      </div>
+      <div class="why-item stagger-child">
+        <div class="why-num">02</div>
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <h3>Quality Work</h3>
+        <p>Professional attention to detail across every project.</p>
+      </div>
+      <div class="why-item stagger-child">
+        <div class="why-num">03</div>
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2V22M17 6H9.5C7.6 6 6 7.6 6 9.5S7.6 13 9.5 13H14.5C16.4 13 18 14.6 18 16.5S16.4 20 14.5 20H6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Competitive Rates</h3>
+        <p>Cost-effective pricing designed around your project requirements.</p>
+      </div>
+      <div class="why-item stagger-child">
+        <div class="why-num">04</div>
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <h3>Multi-Service Capability</h3>
+        <p>Demolition, earthworks, concrete structures and drainage in one place.</p>
+      </div>
+      <div class="why-item stagger-child">
+        <div class="why-num">05</div>
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 14.6 4 9.2C4 5.2 7.1 2 11 2C11.4 2 11.7 2 12 2.1C12.3 2 12.6 2 13 2C16.9 2 20 5.2 20 9.2C20 14.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <h3>Local Service</h3>
+        <p>Serving customers across Patiala and surrounding areas.</p>
+      </div>
+      <div class="why-item stagger-child">
+        <div class="why-num">06</div>
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12L9 6L13 10L21 2M21 2H15M21 2V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20H21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Clean &amp; Professional</h3>
+        <p>Focus on completing work properly and leaving the site in good condition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="projects">
+  <div class="container">
+    <div class="gallery-head reveal">
+      <div class="eyebrow">Our Work</div>
+      <h2>Projects that speak for themselves.</h2>
+    </div>
+    <div class="pj-boxes">
+      <a class="pj-box" href="completed-projects.html">
+        <img src="assets/images/completed-project.jpg" alt="Completed Projects" onerror="this.onerror=null;this.src='assets/images/gallery-6.jpg'">
+        <div class="pj-info"><h3>Completed Projects</h3><p>4-laning of Bhiwani–Hansi Road, NH 148B.</p><span>View photos</span></div>
+      </a>
+      <a class="pj-box" href="current-projects.html">
+        <img src="assets/images/current-project.png" alt="Current Projects" onerror="this.onerror=null;this.src='assets/images/gallery-1.jpg'">
+        <div class="pj-info"><h3>Current Projects</h3><p>Darbhanga Elevated Corridor, Bihar.</p><span>View projects</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process">
+  <div class="container">
+    <div class="process-head reveal">
+      <div class="eyebrow">How It Works</div>
+      <h2>From first call to finished project.</h2>
+    </div>
+    <div class="process-track reveal-stagger reveal">
+      <div class="process-step stagger-child">
+        <div class="process-dot">01</div>
+        <h3>Tell Us About Your Project</h3>
+        <p>Contact us and explain what you need.</p>
+      </div>
+      <div class="process-step stagger-child">
+        <div class="process-dot">02</div>
+        <h3>Get a Quote</h3>
+        <p>Discuss your requirements and receive a quote.</p>
+      </div>
+      <div class="process-step stagger-child">
+        <div class="process-dot">03</div>
+        <h3>We Get to Work</h3>
+        <p>Our team carries out the required civil, excavation or demolition work.</p>
+      </div>
+      <div class="process-step stagger-child">
+        <div class="process-dot">04</div>
+        <h3>Project Complete</h3>
+        <p>A professional finish and completed site.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="reviews-head reveal">
+      <div>
+        <div class="eyebrow">Customer Feedback</div>
+        <h2>What our customers say</h2>
+      </div>
+      <div class="reviews-rating">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" opacity="0.4"/></svg>
+        </div>
+        <div class="num">4.2</div>
+        <div class="sub">Google Rating &middot; 5 Reviews</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+        </div>
+        <p>"Excellent work carried out by Guri at our premises. Showed up on time, great conversation, carried out the works professionally and cleaned up the site after completion. Very well priced and reliable. Will definitely use INDOZ services again."</p>
+        <div class="review-author">
+          <div class="review-avatar">J</div>
+          <div>
+            <div class="review-name">J Malik</div>
+            <div class="review-source">Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg>
+        </div>
+        <p>"Very well priced and reliable."</p>
+        <div class="review-author">
+          <div class="review-avatar">G</div>
+          <div>
+            <div class="review-name">Google Reviewer</div>
+            <div class="review-source">Google Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-cta reveal">
+      <a href="https://www.google.com/maps" target="_blank" rel="noopener" class="btn btn-outline">View Google Reviews</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICE AREA ============ -->
+<section class="area">
+  <div class="container area-grid">
+    <div class="reveal">
+      <div class="eyebrow">Where We Work</div>
+      <h2>Local service with pan-India project coverage</h2>
+      <p>INDOZ GROUP undertakes projects across India, with service coverage including Punjab, Haryana, Uttar Pradesh, Madhya Pradesh, Gujarat and Bihar. Contact our team to discuss your project location.</p>
+      <div class="area-tags">
+        <span class="area-tag primary">Punjab</span>
+        <span class="area-tag">Haryana</span>
+        <span class="area-tag">Uttar Pradesh</span>
+        <span class="area-tag">Madhya Pradesh</span>
+        <span class="area-tag">Gujarat</span>
+        <span class="area-tag">Bihar</span>
+        <span class="area-tag">All India</span>
+      </div>
+    </div>
+    <div class="area-map reveal">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="400" fill="#1c1c1c"/>
+        <g stroke="#2c2c2c" stroke-width="1">
+          <path d="M0 60H400 M0 130H400 M0 200H400 M0 270H400 M0 340H400"/>
+          <path d="M60 0V400 M130 0V400 M200 0V400 M270 0V400 M340 0V400"/>
+        </g>
+        <path d="M0 240 C 100 200, 150 260, 220 220 S 340 180, 400 210" stroke="#f59e0b" stroke-width="3" fill="none" opacity="0.55"/>
+        <path d="M0 300 C 120 280, 180 330, 260 300 S 360 260, 400 290" stroke="#8a8a8a" stroke-width="1.5" fill="none" opacity="0.4"/>
+        <circle cx="200" cy="215" r="9" fill="#f59e0b"/>
+        <circle cx="200" cy="215" r="16" stroke="#f59e0b" stroke-width="1.5" fill="none" opacity="0.5"/>
+        <circle cx="200" cy="215" r="26" stroke="#f59e0b" stroke-width="1" fill="none" opacity="0.28"/>
+        <text x="215" y="212" fill="#ffffff" font-family="Poppins, sans-serif" font-size="13" font-weight="700">Balbera, Patiala</text>
+        <text x="215" y="230" fill="#b8b8b8" font-family="Inter, sans-serif" font-size="11">Punjab, India</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ LOCATION MAP ============ -->
+<section class="location-map-section" id="location">
+  <div class="container">
+    <div class="location-map-head reveal">
+      <div>
+        <div class="eyebrow">Find Us</div>
+        <h2>Our location. <span style="color:var(--accent);">Your project.</span></h2>
+      </div>
+      <p>INDOZ GROUP is available for infrastructure and civil projects across India, including Punjab, Haryana, Uttar Pradesh, Madhya Pradesh, Gujarat and Bihar.</p>
+    </div>
+
+    <div class="location-map-card reveal">
+      <iframe
+        src="https://www.google.com/maps?q=30.158110,76.365921&z=16&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+
+      <div class="location-map-overlay">
+        <div class="location-map-brand">
+          <img src="assets/images/logo1.png" alt="INDOZ">
+        </div>
+        <div class="location-map-label">Our Location</div>
+        <h3>Balbera, Patiala</h3>
+        <p>Balbehra Charason Road,<br>Balbera, Patiala, Punjab 147101, India<br><small style="opacity:.75">Lat 30.158110, Long 76.365921</small></p>
+        <a href="https://www.google.com/maps/search/?api=1&query=30.158110,76.365921" target="_blank" rel="noopener">Get Directions →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRONG CTA ============ -->
+<section class="cta-strong">
+  <div class="cta-bg">
+    <img src="assets/images/cta-bg.jpg" alt="Excavator ready for the next project">
+  </div>
+  <div class="container">
+    <div class="cta-inner reveal">
+      <div class="eyebrow" style="justify-content:center;">Get Started</div>
+      <h2>Ready to get your project moving?</h2>
+      <p>Tell us what you need and let's discuss the right solution for your project.</p>
+      <div class="cta-buttons">
+        <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
+        <a href="tel:+919815936057" class="btn btn-outline">Call Now</a>
+      </div>
+      <div class="cta-phone">or call <a href="tel:+919815936057">+91 98159 36057</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-intro reveal">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Let's build something stronger together.</h2>
+      <p>Have a civil construction, excavation or demolition project in mind? Speak directly with our engineers. Share your requirements and our team will help you plan the next step.</p>
+
+      <div class="contact-facts">
+        <div class="contact-fact">
+          <div class="contact-fact-label">Company</div>
+          <div class="contact-fact-value">INDOZ GROUP</div>
+        </div>
+        <div class="contact-fact">
+          <div class="contact-fact-label">Our Services</div>
+          <div class="contact-fact-value">Civil · Excavation · Demolition</div>
+        </div>
+        <div class="contact-fact">
+          <div class="contact-fact-label">Location</div>
+          <div class="contact-fact-value">Balbehra Charason Road, Balbera, Patiala, Punjab 147101, India</div>
+        </div>
+        <div class="contact-fact">
+          <div class="contact-fact-label">Our Promise</div>
+          <div class="contact-fact-value">Quality Work · On Time · Competitive Rates</div>
+        </div>
+      </div>
+
+      <h3 style="font:800 17px var(--font-d);color:#192333;margin:30px 0 13px">Speak with our engineers</h3>
+      <div class="contact-people">
+        <div class="contact-person-card">
+          <div class="contact-person-avatar">
+            <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          </div>
+          <div class="contact-person-details">
+            <strong>Varinder</strong>
+            <small>Civil Engineer</small>
+            <a class="contact-person-number" href="tel:+919815936057">+91 98159 36057</a>
+          </div>
+          <div class="contact-person-actions">
+            <a href="tel:+919815936057"><svg viewBox="0 0 24 24"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.8 16.1 14.7 16.5 14.9C17.8 15.4 19.2 15.6 20.6 15.6V20.5C20.6 21 20.2 21.4 19.7 21.4 10.9 21.4 3 13.5 3 3.8 3 3.3 3.4 2.9 3.9 2.9H7.9C8.4 2.9 8.8 3.3 8.8 3.8"/></svg>Call</a>
+            <a class="wa" href="https://wa.me/919815936057" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8.5 8.5c.7 2.5 2.5 4.3 5 5"/></svg>WhatsApp</a>
+          </div>
+        </div>
+        <div class="contact-person-card">
+          <div class="contact-person-avatar">
+            <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          </div>
+          <div class="contact-person-details">
+            <strong>Gurpiar</strong>
+            <small>Civil Engineer</small>
+            <a class="contact-person-number" href="tel:+61491753347">+61 491 753 347</a>
+          </div>
+          <div class="contact-person-actions">
+            <a href="tel:+61491753347"><svg viewBox="0 0 24 24"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.8 16.1 14.7 16.5 14.9C17.8 15.4 19.2 15.6 20.6 15.6V20.5C20.6 21 20.2 21.4 19.7 21.4 10.9 21.4 3 13.5 3 3.8 3 3.3 3.4 2.9 3.9 2.9H7.9C8.4 2.9 8.8 3.3 8.8 3.8"/></svg>Call</a>
+            <a class="wa" href="https://wa.me/61491753347" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8.5 8.5c.7 2.5 2.5 4.3 5 5"/></svg>WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="form-card">
+        <div class="contact-form-heading">
+          <h3>Request a Free Quote</h3>
+          <p>Tell us about your project. Our team will get back to you.</p>
+        </div>
+        <form id="quoteForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">Full Name <span class="req">*</span></label>
+              <input type="text" id="fname" name="fname" required>
+            </div>
+            <div class="form-group">
+              <label for="fphone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="fphone" name="fphone" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="femail">Email Address</label>
+              <input type="email" id="femail" name="femail">
+            </div>
+            <div class="form-group">
+              <label for="fservice">Service Required <span class="req">*</span></label>
+              <select id="fservice" name="fservice" required>
+                <option value="">Select a service</option>
+                <option>PSC Girder Work</option>
+                <option>Post-Tension Girder</option>
+                <option>Stressing &amp; Grouting Work</option>
+                <option>Road Marking &amp; Signage</option>
+                <option>Drain Work</option>
+                <option>Pile Cap, Pier Cap &amp; Deck Slab Work</option>
+                <option>Demolition Work</option>
+                <option>Stormwater &amp; Drainage</option>
+                <option>Earthwork</option>
+                <option>Friction Slab Casting &amp; Erection Work</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full">
+              <label for="flocation">Project Location <span class="req">*</span></label>
+              <input type="text" id="flocation" name="flocation" placeholder="Suburb / address" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full">
+              <label for="fdetails">Project Details <span class="req">*</span></label>
+              <textarea id="fdetails" name="fdetails" placeholder="Tell us a bit about your project..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Request a Free Quote
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M8 12.5L11 15.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Thanks &mdash; we've got your details.</h3>
+          <p>We'll be in touch shortly to discuss your project. For anything urgent, call +91 98159 36057.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="footer-logo" aria-label="INDOZ Home">
+          <img src="assets/images/logo1.png" alt="INDOZ" class="footer-brand-logo">
+        </a>
+        <p class="footer-desc">INDOZ GROUP – Civil | Excavation | Demolition. Building a Stronger Tomorrow. Quality Work | On Time | Competitive Rates.</p>
+        <div class="grade-line" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Structure Demolition</a></li>
+          <li><a href="#services">Earthworks</a></li>
+          <li><a href="#services">Excavation</a></li>
+          <li><a href="#services">Concrete &amp; Bridge Slabs</a></li>
+          <li><a href="#services">Stormwater &amp; Drainage</a></li>
+          <li><a href="#services">Labour Intensive Jobs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+<div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 15C17.8 15.4 19.2 15.6 20.6 15.6C21.1 15.6 21.5 16 21.5 16.5V20.5C21.5 21 21.1 21.4 20.6 21.4C10.9 21.4 3 13.5 3 3.8C3 3.3 3.4 2.9 3.9 2.9H7.9C8.4 2.9 8.8 3.3 8.8 3.8C8.8 5.2 9 6.6 9.4 7.9C9.5 8.3 9.4 8.7 9.2 9L6.6 10.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a href="tel:+919815936057">Varinder (Civil Engineer): +91 98159 36057</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 15C17.8 15.4 19.2 15.6 20.6 15.6C21.1 15.6 21.5 16 21.5 16.5V20.5C21.5 21 21.1 21.4 20.6 21.4C10.9 21.4 3 13.5 3 3.8C3 3.3 3.4 2.9 3.9 2.9H7.9C8.4 2.9 8.8 3.3 9.4 7.9L9.2 9L6.6 10.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a href="tel:+61491753347">Gurpiar (Civil Engineer): +61 491 753 347</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 14.6 4 9.2C4 5.2 7.1 2 11 2C11.4 2 11.7 2 12 2.1C12.3 2 12.6 2 13 2C16.9 2 20 5.2 20 9.2C20 14.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>Balbehra Charason Road, Balbera, Patiala, PB 147101</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 INDOZ GROUP. All Rights Reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll state
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, {passive:true});
+
+  // Mobile menu
+// Mobile menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+function closeMobileMenu() {
+  mobileMenu.classList.remove('open');
+  hamburger.classList.remove('active');
+  hamburger.setAttribute('aria-expanded', 'false');
+
+  if (navbar) {
+    navbar.classList.remove('menu-open');
+  }
+}
+
+function openMobileMenu() {
+  mobileMenu.classList.add('open');
+  hamburger.classList.add('active');
+  hamburger.setAttribute('aria-expanded', 'true');
+
+  if (navbar) {
+    navbar.classList.add('menu-open');
+  }
+}
+
+hamburger.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.contains('open');
+
+  if (isOpen) {
+    closeMobileMenu();
+  } else {
+    openMobileMenu();
+  }
+});
+
+// X close button
+mobileMenuClose.addEventListener('click', (e) => {
+  e.stopPropagation();
+  closeMobileMenu();
+});
+
+// Click empty area → close menu
+mobileMenu.addEventListener('click', (e) => {
+  if (e.target === mobileMenu) {
+    closeMobileMenu();
+  }
+});
+
+// Click menu links → close menu
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    closeMobileMenu();
+  });
+});
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el => io.observe(el));
+
+  // Contact form -> sends details to WhatsApp
+  const form = document.getElementById('quoteForm');
+  const success = document.getElementById('formSuccess');
+  const WHATSAPP_NUMBER = '919815936057'; // +91 98159 36057 (no + or spaces for wa.me link)
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    const service = document.getElementById('fservice').value.trim();
+    const location = document.getElementById('flocation').value.trim();
+    const details = document.getElementById('fdetails').value.trim();
+
+    const messageLines = [
+      '🚧 *New Quote Request — INDOZ* 🚧',
+      '',
+      `👤 *Name:* ${name}`,
+      `📞 *Phone:* ${phone}`,
+    ];
+
+    if (email) {
+      messageLines.push(`📧 *Email:* ${email}`);
+    }
+
+    messageLines.push(
+      `🛠️ *Service:* ${service}`,
+      `📍 *Location:* ${location}`,
+      '',
+      `📝 *Project Details:*`,
+      details,
+      '',
+      '✅ Sent via website quote form'
+    );
+
+    const message = messageLines.join('\n');
+    const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+    form.style.display = 'none';
+    success.classList.add('show');
+
+    window.open(whatsappURL, '_blank');
+  });
+
+
+  // Hide the intro loader after the page loads, with a fallback in case
+  // a remote image or resource takes too long to finish loading.
+  (() => {
+    const siteLoader = document.getElementById('site-loader');
+    if (!siteLoader) return;
+
+    let loaderHidden = false;
+    const hideSiteLoader = () => {
+      if (loaderHidden) return;
+      loaderHidden = true;
+      siteLoader.classList.add('is-hidden');
+      window.setTimeout(() => siteLoader.remove(), 750);
+    };
+
+    if (document.readyState === 'complete') {
+      hideSiteLoader();
+    } else {
+      window.addEventListener('load', hideSiteLoader, { once: true });
+    }
+    window.setTimeout(hideSiteLoader, 7000);
+  })();
+
+</script>
+</body>
+</html>
