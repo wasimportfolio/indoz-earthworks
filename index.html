@@ -1453,6 +1453,176 @@ iframe{width:100%;max-width:100%;border:0;}
   .pj-box p{color:var(--muted);font-size:14.5px;}
   .pj-box span{display:inline-block;margin-top:18px;color:#FDB402;font-weight:700;}
   @media(max-width:640px){.pj-boxes{grid-template-columns:1fr;}}
+
+/* ===== Requested refinement: clean white hero fade + compact engineer strip ===== */
+.hero{background:#fff!important;}
+.hero-photo{background:#fff!important;}
+.hero-photo:after{
+  background:linear-gradient(
+    to bottom,
+    rgba(1,18,52,0.08) 0%,
+    rgba(1,18,52,0.04) 48%,
+    rgba(255,255,255,0.82) 76%,
+    #fff 100%
+  )!important;
+}
+.hero .hero-title h1{
+  color:yellow;
+  text-shadow:0 3px 18px rgba(0,0,0,.48)!important;
+}
+.hero .hero-speciality{
+  background:rgba(255,255,255,.94)!important;
+  border:1px solid rgba(1,18,52,.14)!important;
+  color:#011234!important;
+  box-shadow:0 8px 24px rgba(1,18,52,.10);
+}
+.hero .hero-speciality:before{background:#FDB402!important;}
+.hero .hero-foot p.lead{
+  color:#26364e!important;
+  text-shadow:none!important;
+}
+.hero .btn-outline{
+  background:rgba(255,255,255,.9)!important;
+  border:1px solid #011234!important;
+  color:#011234!important;
+}
+@media(max-width:640px){
+  .hero-photo{background:#fff!important;}
+  .hero .hero-photo>img{object-position:30% 50%;}
+  .hero-photo:after{
+    background:linear-gradient(to bottom,
+      rgba(1,18,52,0) 0%,
+      rgba(255,255,255,0) 48%,
+      rgba(255,255,255,.9) 76%,
+      #fff 100%
+    )!important;
+  }
+  .hero-foot{margin-top:250px;}
+}
+
+/* Compact, distinctive engineer contact bar */
+.lane{display:none!important;}
+.engineers{
+  background:#f5f7fa!important;
+  padding:30px 0 34px!important;
+  border-top:1px solid #e5e9ef!important;
+  text-align:left!important;
+}
+.engineers .container{
+  display:grid;
+  grid-template-columns:230px minmax(0,1fr);
+  align-items:center;
+  gap:26px;
+}
+.engineers-heading{min-width:0;}
+.engineers-kicker{
+  display:block;
+  color:#9a7515;
+  font:700 9px var(--font-d);
+  letter-spacing:.18em;
+  margin-bottom:5px;
+}
+.engineers h2{
+  color:#011234!important;
+  font:700 clamp(16px,1.5vw,20px)/1.25 var(--font-d)!important;
+  margin:0!important;
+}
+.eng-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  align-items:center!important;
+}
+.eng-card{
+  min-width:0;
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  padding:13px 14px!important;
+  border:1px solid #e1e6ed!important;
+  border-top:2px solid #d6a72c!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  color:#011234!important;
+  box-shadow:0 5px 18px rgba(1,18,52,.045);
+  transition:transform .25s ease,box-shadow .25s ease!important;
+}
+.eng-card:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:0 10px 24px rgba(1,18,52,.09)!important;
+}
+.eng-mono{
+  width:36px!important;height:36px!important;
+  flex:0 0 36px;
+  margin:0!important;
+  border-radius:50%!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  background:#011234!important;
+  color:#fff!important;
+  font:700 14px var(--font-d)!important;
+  box-shadow:none!important;
+}
+.eng-details{min-width:0;flex:1;}
+.eng-card h3{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:5px;
+  margin:0!important;
+  color:#011234!important;
+  font:700 13px/1.3 var(--font-d)!important;
+}
+.eng-card h3 span{
+  color:#7b8491;
+  font:500 10px var(--font-b);
+}
+.eng-card p{display:none!important;}
+.eng-num{
+  display:block!important;
+  margin:3px 0 0!important;
+  color:#536174!important;
+  font:600 11px var(--font-b)!important;
+  white-space:nowrap;
+}
+.eng-actions{
+  display:flex!important;
+  flex:0 0 auto;
+  gap:5px!important;
+  padding:0!important;
+}
+.eng-actions a{
+  padding:7px 9px!important;
+  border:1px solid #dce2ea!important;
+  border-radius:6px!important;
+  color:#011234!important;
+  background:#fff!important;
+  font:600 10px var(--font-d)!important;
+  white-space:nowrap;
+}
+.eng-actions a:first-child{
+  background:#011234!important;
+  border-color:#011234!important;
+  color:#fff!important;
+}
+@media(max-width:960px){
+  .engineers .container{grid-template-columns:1fr;gap:14px;}
+  .eng-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
+@media(max-width:640px){
+  .engineers{padding:22px 0 26px!important;}
+  .engineers .container{gap:12px;}
+  .engineers h2{font-size:18px!important;}
+  .eng-grid{grid-template-columns:1fr!important;gap:8px!important;}
+  .eng-card{padding:10px 11px!important;gap:10px!important;}
+  .eng-mono{width:32px!important;height:32px!important;flex-basis:32px;}
+  .eng-card h3{font-size:12px!important;}
+  .eng-card h3 span{font-size:9px;}
+  .eng-num{font-size:10px!important;}
+  .eng-actions a{padding:7px 8px!important;font-size:9px!important;}
+}
+
 </style>
 <style>
 .pj-boxes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -1555,6 +1725,116 @@ iframe{width:100%;max-width:100%;border:0;}
   .hero .hero-title h1{font-size:clamp(1.9rem,9vw,2.6rem);margin-bottom:10px;}
   .hero-foot{margin-top:250px;}
 }
+
+
+/* ===== Final mobile polish: soft gold, seamless hero and fitted engineer initials ===== */
+:root{--soft-gold:#f4e7b5;--soft-gold-deep:#d7b85c;}
+.hero .hero-speciality{
+  background:#fff8df!important;
+  border:1px solid #ead89b!important;
+  color:#725a19!important;
+  box-shadow:0 5px 18px rgba(1,18,52,.08)!important;
+}
+.hero .hero-speciality:before{
+  background:#e3bd55!important;
+  box-shadow:0 0 0 4px rgba(227,189,85,.18)!important;
+}
+.hero-photo{background:#fff!important;}
+.hero-photo:after{
+  background:linear-gradient(to bottom,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0) 58%,
+    rgba(255,255,255,.28) 72%,
+    rgba(255,255,255,.88) 91%,
+    #fff 100%)!important;
+}
+.engineers-kicker{color:#a18436!important;}
+.eng-mono{
+  width:38px!important;height:38px!important;flex:0 0 38px!important;
+  min-width:38px!important;max-width:38px!important;
+  margin:0!important;padding:0!important;border:0!important;
+  border-radius:50%!important;background:#f8edc9!important;color:#6c5518!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  font:800 15px/1 var(--font-d)!important;letter-spacing:0!important;
+  box-shadow:inset 0 0 0 1px #eadba9!important;overflow:hidden!important;
+}
+.eng-card{
+  min-width:0!important;min-height:0!important;height:auto!important;
+  border:1px solid #e5e8ed!important;border-top:2px solid #e3cd88!important;
+  border-bottom:1px solid #e5e8ed!important;border-radius:11px!important;
+  background:#fff!important;overflow:visible!important;
+  padding:12px 13px!important;box-shadow:0 5px 18px rgba(1,18,52,.045)!important;
+}
+.eng-card:hover{transform:translateY(-2px)!important;}
+.eng-card h3{font-size:13px!important;line-height:1.35!important;}
+.eng-card h3 span{font-size:10px!important;white-space:nowrap;}
+.eng-num{font-size:11px!important;line-height:1.35!important;margin:3px 0 0!important;}
+.eng-actions{display:flex!important;gap:5px!important;padding:0!important;}
+.eng-actions a{padding:7px 8px!important;font-size:10px!important;border-radius:6px!important;}
+@media(max-width:640px){
+  .hero{padding:83px 0 0!important;background:#fff!important;}
+  .hero-photo{
+    display:block!important;position:relative!important;min-height:0!important;
+    padding:0 0 24px!important;overflow:hidden!important;background:#fff!important;
+  }
+  .hero .hero-photo>img{
+    position:absolute!important;inset:0 0 auto!important;left:0!important;top:0!important;
+    width:100%!important;height:430px!important;object-fit:cover!important;
+    object-position:30% 50%!important;
+  }
+  .hero-photo:after{
+    content:''!important;position:absolute!important;inset:0 0 auto!important;height:430px!important;
+    background:linear-gradient(to bottom,
+      rgba(1,18,52,.08) 0%,rgba(1,18,52,.02) 48%,
+      rgba(255,255,255,.08) 62%,rgba(255,255,255,.78) 88%,#fff 100%)!important;
+    pointer-events:none!important;
+  }
+  .hero-title{
+    position:relative!important;z-index:2!important;text-align:center!important;
+    padding:15px 16px 0!important;min-height:0!important;
+  }
+  .hero .hero-title h1{font-size:clamp(2rem,9vw,2.65rem)!important;line-height:1.08!important;margin:0 0 12px!important;color:#fff!important;}
+  .hero .hero-speciality{font-size:10px!important;letter-spacing:.09em!important;padding:9px 12px!important;}
+  .hero-foot{
+    position:relative!important;z-index:2!important;margin:215px 0 0!important;
+    padding:0 16px 0!important;text-align:center!important;
+  }
+  .hero .hero-foot p.lead{
+    max-width:100%!important;margin:0 auto 17px!important;padding:0!important;
+    color:#26364e!important;font-size:14px!important;line-height:1.58!important;
+    font-weight:600!important;text-shadow:none!important;
+  }
+  .hero .hero-buttons{display:flex!important;flex-direction:column!important;gap:10px!important;margin:0!important;}
+  .hero .hero-buttons .btn{width:100%!important;min-height:47px!important;}
+  .lane{display:none!important;}
+  .engineers{
+    padding:20px 0 24px!important;background:#f8f9fb!important;
+    border-top:1px solid #edf0f3!important;text-align:left!important;
+  }
+  .engineers .container{display:block!important;}
+  .engineers-heading{margin:0 0 12px!important;text-align:left!important;}
+  .engineers-kicker{font-size:9px!important;letter-spacing:.17em!important;margin-bottom:4px!important;}
+  .engineers h2{font-size:18px!important;line-height:1.25!important;margin:0!important;}
+  .eng-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;}
+  .eng-card{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:7px 8px!important;padding:10px 8px!important;}
+  .eng-mono{width:30px!important;height:30px!important;flex:0 0 30px!important;min-width:30px!important;max-width:30px!important;font-size:13px!important;}
+  .eng-details{flex:1 1 auto!important;min-width:0!important;}
+  .eng-card h3{display:block!important;font-size:11px!important;white-space:normal!important;}
+  .eng-card h3 span{display:block!important;font-size:9px!important;margin-top:1px!important;}
+  .eng-num{font-size:9px!important;white-space:nowrap!important;}
+  .eng-actions{display:flex!important;width:calc(100% - 38px)!important;margin-left:38px!important;gap:5px!important;}
+  .eng-actions a{flex:1 1 0!important;text-align:center!important;padding:5px 3px!important;font-size:9px!important;}
+}
+@media(max-width:360px){
+  .eng-grid{grid-template-columns:1fr!important;}
+  .eng-card{padding:10px 12px!important;}
+}
+
+
+</style>
+<style>
+/* hero heading: light yellow, no shadow (desktop + mobile) */
+.hero .hero-title h1,.hero .hero-title h1 *{color:#F5C518!important;text-shadow:none!important;filter:none!important;}
 </style>
 </head>
 <body>
@@ -1633,13 +1913,17 @@ iframe{width:100%;max-width:100%;border:0;}
 <div class="lane" aria-hidden="true"></div>
 <section class="engineers" aria-labelledby="engTitle">
   <div class="container">
-    <h2 id="engTitle">Speak directly with our engineers</h2>
+    <div class="engineers-heading">
+      <span class="engineers-kicker">DIRECT CONTACT</span>
+      <h2 id="engTitle">Speak with our engineers</h2>
+    </div>
     <div class="eng-grid">
       <article class="eng-card">
         <div class="eng-mono" aria-hidden="true">V</div>
-        <h3>Varinder</h3>
-        <p>Civil Engineer</p>
-        <a class="eng-num" href="tel:+919815936057">+91 98159 36057</a>
+        <div class="eng-details">
+          <h3>Varinder <span>Civil Engineer</span></h3>
+          <a class="eng-num" href="tel:+919815936057">+91 98159 36057</a>
+        </div>
         <div class="eng-actions">
           <a href="tel:+919815936057">Call</a>
           <a href="https://wa.me/919815936057" target="_blank" rel="noopener">WhatsApp</a>
@@ -1647,9 +1931,10 @@ iframe{width:100%;max-width:100%;border:0;}
       </article>
       <article class="eng-card">
         <div class="eng-mono" aria-hidden="true">G</div>
-        <h3>Gurpiar</h3>
-        <p>Civil Engineer</p>
-        <a class="eng-num" href="tel:+61491753347">+61 491 753 347</a>
+        <div class="eng-details">
+          <h3>Gurpiar <span>Civil Engineer</span></h3>
+          <a class="eng-num" href="tel:+61491753347">+61 491 753 347</a>
+        </div>
         <div class="eng-actions">
           <a href="tel:+61491753347">Call</a>
           <a href="https://wa.me/61491753347" target="_blank" rel="noopener">WhatsApp</a>
