@@ -1836,6 +1836,36 @@ iframe{width:100%;max-width:100%;border:0;}
 /* hero heading: light yellow, no shadow (desktop + mobile) */
 .hero .hero-title h1,.hero .hero-title h1 *{color:#FDB402!important;text-shadow:none!important;filter:none!important;}
 </style>
+<style>
+/* hero heading: lower + bolder, soft navy glow for readability */
+.hero .hero-title{position:relative;isolation:isolate;padding-top:clamp(70px,11vh,130px)!important;}
+.hero .hero-title::before{content:'';position:absolute;z-index:-1;inset:20px 0 -40px;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 55%,rgba(1,18,52,.55),rgba(1,18,52,0) 100%);}
+.hero .hero-title h1{font-size:clamp(2.8rem,6.4vw,5.6rem)!important;font-weight:800!important;line-height:1.04!important;letter-spacing:-.02em;margin:0!important;}
+.hero .hero-title h1,.hero .hero-title h1 *{text-shadow:0 3px 20px rgba(1,18,52,.5)!important;}
+@media(max-width:640px){
+  .hero .hero-title{padding-top:62px!important;}
+  .hero .hero-title h1{font-size:clamp(2.1rem,10.5vw,3rem)!important;}
+}
+</style>
+<style>
+.stats-grid{grid-template-columns:repeat(2,1fr)!important;max-width:640px;margin-inline:auto;text-align:center;}
+.loc-simple{padding:48px 20px;background:#f8f9fb;}
+.loc-card{max-width:360px;margin:0 auto;padding:28px 24px;background:#fff;border-top:4px solid #FDB402;border-radius:14px;box-shadow:0 10px 30px rgba(1,18,52,.08);text-align:center;}
+.loc-card img{width:160px;height:auto;margin:0 auto 18px;display:block;}
+.loc-card .loc-label{font:700 11px var(--font-d);letter-spacing:.14em;text-transform:uppercase;color:#a18436;margin-bottom:6px;}
+.loc-card h3{margin:0 0 18px;color:#011234;font-size:20px;}
+.loc-card a{display:inline-block;padding:11px 22px;border-radius:8px;background:#FDB402;color:#011234;font:700 13px var(--font-d);}
+</style>
+<style>
+/* small laptop / tablet landscape */
+@media (min-width:961px) and (max-width:1200px){
+  .nav-links{gap:18px!important;}
+  .nav-links a{font-size:13px!important;white-space:nowrap;}
+  .nav-phone,.nav-quote-btn{display:none!important;}
+  .contact-grid{grid-template-columns:minmax(0,1fr)!important;gap:34px!important;}
+}
+img,iframe{max-width:100%;}
+</style>
 </head>
 <body>
 
@@ -1895,10 +1925,9 @@ iframe{width:100%;max-width:100%;border:0;}
     <img src="assets/images/new-hero.jpeg" alt="Four-lane highway with a planted median">
     <div class="container hero-title">
       <h1>Building a<br>Stronger Tomorrow.</h1>
-      <div class="hero-speciality">Specialised in PSC girder work</div>
     </div>
     <div class="container hero-foot">
-      <p class="lead">Specialists in PSC girder work, post-tension girders, stressing and grouting, bridge structures, road works, drainage, demolition and earthworks. Quality work, on time, at competitive rates.</p>
+      <p class="lead">Specialists in Highway Engineering, PSC Girder Works, Post-Tensioning, Stressing and Grouting, Bridge Structures, Road Works, Drainage, Structural Demolition and Earthworks. Delivering quality workmanship, on time and at competitive rates.</p>
       <div class="hero-buttons">
         <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
         <a href="tel:+919815936057" class="btn btn-outline">
@@ -1970,14 +1999,6 @@ iframe{width:100%;max-width:100%;border:0;}
 <section class="stats-strip">
   <div class="container">
     <div class="stats-grid reveal-stagger reveal">
-      <div class="stat-item stagger-child">
-        <div class="stat-num">4.2<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/></svg></div>
-        <div class="stat-label">Google Rating</div>
-      </div>
-      <div class="stat-item stagger-child">
-        <div class="stat-num">5</div>
-        <div class="stat-label">Customer Reviews</div>
-      </div>
       <div class="stat-item stagger-child">
         <div class="stat-num">100%</div>
         <div class="stat-label">Professional Service</div>
@@ -2271,9 +2292,9 @@ iframe{width:100%;max-width:100%;border:0;}
       </div>
       <div class="why-item stagger-child">
         <div class="why-num">06</div>
-        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12L9 6L13 10L21 2M21 2H15M21 2V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20H21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-        <h3>Clean &amp; Professional</h3>
-        <p>Focus on completing work properly and leaving the site in good condition.</p>
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L20 6V11C20 16 16.5 19.5 12 21C7.5 19.5 4 16 4 11V6Z"/><path d="M8.5 12L11 14.5L15.5 9.5"/></svg></div>
+        <h3>Safety First</h3>
+        <p>Careful, safety-focused practices for our workers, the public and the site.</p>
       </div>
     </div>
   </div>
@@ -2314,8 +2335,8 @@ iframe{width:100%;max-width:100%;border:0;}
       </div>
       <div class="process-step stagger-child">
         <div class="process-dot">02</div>
-        <h3>Get a Quote</h3>
-        <p>Discuss your requirements and receive a quote.</p>
+        <h3>Enquiry</h3>
+        <p>Send your enquiry and discuss your requirements with us.</p>
       </div>
       <div class="process-step stagger-child">
         <div class="process-dot">03</div>
@@ -2431,33 +2452,12 @@ iframe{width:100%;max-width:100%;border:0;}
 
 
 <!-- ============ LOCATION MAP ============ -->
-<section class="location-map-section" id="location">
-  <div class="container">
-    <div class="location-map-head reveal">
-      <div>
-        <div class="eyebrow">Find Us</div>
-        <h2>Our location. <span style="color:#FDB402;">Your project.</span></h2>
-      </div>
-      <p>INDOZ GROUP is available for infrastructure and civil projects across India, including Punjab, Haryana, Uttar Pradesh, Madhya Pradesh, Gujarat and Bihar.</p>
-    </div>
-
-<div class="location-map-card reveal">
-  <iframe
-    src="https://www.google.com/maps?q=Balbehra,+Patiala,+Punjab&z=13&output=embed"
-    loading="lazy"
-    referrerpolicy="no-referrer-when-downgrade"
-    allowfullscreen>
-  </iframe>
-
-  <div class="location-map-overlay">
-    <div class="location-map-brand">
-      <img src="assets/images/logo.png" alt="INDOZ">
-    </div>
-    <div class="location-map-label">Our Location</div>
+<section class="loc-simple" id="location">
+  <div class="loc-card reveal">
+    <img src="assets/images/logo.png" alt="INDOZ GROUP">
+    <div class="loc-label">Our Location</div>
     <h3>Balbehra (Patiala)</h3>
     <a href="https://www.google.com/maps/search/?api=1&query=Balbehra%2C+Patiala%2C+Punjab" target="_blank" rel="noopener">View on Map →</a>
-  </div>
-</div>
   </div>
 </section>
 
@@ -2746,7 +2746,7 @@ mobileMenu.querySelectorAll('a').forEach(a => {
         io.unobserve(entry.target);
       }
     });
-  }, {threshold:0.12});
+  }, {threshold:0});
   revealEls.forEach(el => io.observe(el));
 
   // Contact form -> sends details to WhatsApp
